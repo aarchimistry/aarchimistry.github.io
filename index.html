@@ -4,246 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aarchi Mistry portfolio</title>
-<meta name="claude:search" content="An interactive personal portfolio for a computer science and UI/UX design student in Edmonton. Visitors move through an animated winter sunset, try a phone that hides a safety toolkit behind a weather app, click through a room booking journey, and play example music memories on a map. Warm sunset yellow, coral and deep plum, with falling snow.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<meta name="claude:search" content="A cinematic personal portfolio for a UI/UX designer and front-end developer studying computer science in Edmonton. Visitors scroll through a navy, electric blue and hot pink site with wide stretched type, a phone that changes as you scroll to reveal a safety app hidden behind a weather screen, a clickable room booking journey and a music map. Similar to a modern designer showreel site.">
+<meta name="description" content="Aarchi Mistry: UI/UX designer and front-end developer. Computer science student at MacEwan University, Edmonton.">
+<meta property="og:title" content="Aarchi Mistry: UI/UX design and front-end development">
+<meta property="og:description" content="Computer science and digital experience design student in Edmonton, looking for a summer 2027 internship.">
+<meta property="og:image" content="https://aarchimistry.github.io/og.png">
+<meta property="og:url" content="https://aarchimistry.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0f2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23ff4fa3'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--sun:#ffb627;--coral:#ff7a59;--rose:#e9748a;--berry:#b5486a;--plum:#2b1230;--deep:#1a0a1f;--cream:#fff3df;--hot:#d93a24;--mint:#8fe3c3}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--deep);color:var(--plum);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,52px)}h3{font-size:22px}p{margin:0;max-width:62ch}a{color:inherit}
-.band{position:relative;padding:clamp(52px,7vw,100px) max(5vw,16px);overflow:hidden}.in{position:relative;max-width:1180px;margin:auto}
-.tag{display:inline-block;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:16px}
-button{font:700 16px Figtree,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:99px;cursor:pointer;transition:transform .15s,background .2s}
-button:hover{transform:translateY(-2px)}button:active{transform:translateY(1px)}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+:root{color-scheme:dark;--navy:#0a0f2e;--ink:#060920;--blue:#4f6bff;--sky:#9cc3ff;--pink:#ff4fa3;--blush:#ffd3ea;--ice:#f3f5ff;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:#fff;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:800;line-height:.98;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,5.6vw,72px)}h3{font-size:clamp(20px,2vw,24px);font-weight:700}p{margin:0;max-width:60ch}a{color:inherit}
+.band{position:relative;padding:clamp(70px,9vw,140px) max(5vw,18px)}.in{max-width:1220px;margin:auto;position:relative}
+.kick{display:inline-flex;gap:10px;align-items:center;font:600 14px Inter,sans-serif;color:var(--sky);margin-bottom:22px}.kick::before{content:"";width:28px;height:2px;background:var(--pink)}
+button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:99px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+button:hover{transform:translateY(-2px)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+@keyframes rise{from{opacity:.15;transform:translateY(60px)}to{opacity:1;transform:none}}
+.wipe{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{display:flex;flex-direction:column;color:var(--plum);background:linear-gradient(180deg,#ffcf5c,#ffb627 30%,#ff8f5a 62%,#e9748a);background-size:100% 160%;animation:dusk 14s ease-in-out infinite alternate;overflow:hidden;position:relative}
-@keyframes dusk{to{background-position:0 100%}}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--x,70%) var(--y,30%),#fff6 ,transparent 70%);mix-blend-mode:soft-light}
-nav{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:14px max(5vw,16px)}
-nav b{margin-right:auto;font:700 20px "Familjen Grotesk",sans-serif}nav a{text-decoration:none;font-weight:700;padding:10px 0;position:relative}
-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:3px;background:var(--plum);transition:right .25s}nav a:hover::after{right:0}
-.say{position:relative;z-index:3;padding:clamp(18px,4vw,48px) max(5vw,16px) 0;max-width:1180px;width:100%;margin:0 auto}
-.say h1{font-size:clamp(38px,6.4vw,74px);max-width:14ch}.rot{display:inline-block;color:var(--cream);background:var(--plum);padding:0 .18em;border-radius:.14em;min-width:3.2em;text-align:center}
-.rot.flip{animation:flip .5s}@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
-.say p{margin-top:16px;font-size:clamp(17px,2vw,20px);max-width:46ch;font-weight:600}
-.scene{position:relative;flex:1;min-height:clamp(230px,36vw,420px);margin-top:8px}.scene svg{position:absolute;inset:auto 0 0;width:100%;height:100%}
-.lay{transition:transform .25s ease-out;will-change:transform}
-.pinb{animation:bob 3.2s ease-in-out infinite}.pinb:nth-of-type(2){animation-delay:-1s}.pinb:nth-of-type(3){animation-delay:-2s}
-@keyframes bob{50%{transform:translateY(-12px)}}
-.sunc{animation:glow 4s ease-in-out infinite alternate;transform-origin:820px 170px}@keyframes glow{to{transform:scale(1.08)}}
-.snow{position:absolute;inset:0;pointer-events:none;z-index:2}.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(var(--dx),105vh)}}
-.cue{position:absolute;z-index:3;left:50%;bottom:14px;translate:-50% 0;font-weight:700;font-size:14px;color:var(--plum);background:#fff3dfcc;padding:6px 14px;border-radius:99px;text-decoration:none;animation:bob 2s infinite}
+.curtain{position:fixed;inset:0;z-index:50;pointer-events:none;display:grid;grid-template-rows:1fr 1fr}
+.curtain i{background:var(--pink);animation:open .9s cubic-bezier(.7,0,.2,1) .15s forwards}.curtain i+i{background:var(--blue);animation:open2 .9s cubic-bezier(.7,0,.2,1) .28s forwards}
+@keyframes open{to{transform:translateX(101%)}}@keyframes open2{to{transform:translateX(-101%)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:12px max(5vw,18px);background:#060920b8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;font:800 18px Archivo,sans-serif;font-stretch:125%}nav b span{color:var(--pink)}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity:.8}nav a:hover{opacity:1;color:var(--pink)}
+.hero{position:relative;min-height:100svh;display:grid;align-content:end;padding:120px max(5vw,18px) clamp(40px,6vw,80px);overflow:hidden;background:var(--navy)}
+.mesh{position:absolute;inset:-20%;background:radial-gradient(38% 42% at 22% 30%,#4f6bffcc,transparent 70%),radial-gradient(34% 40% at 78% 24%,#ff4fa3b3,transparent 70%),radial-gradient(40% 40% at 60% 85%,#6a3cffaa,transparent 70%),radial-gradient(30% 30% at 12% 85%,#ff8ac499,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(8deg) scale(1.08)}}
+.grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,60%) var(--y,40%),#ffffff26,transparent 60%);pointer-events:none}
+.hcopy{position:relative;max-width:1220px;width:100%;margin:auto;animation:out linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+@keyframes out{to{transform:translateY(-12vh) scale(.94);opacity:.2}}
+.hero h1{font-size:clamp(52px,17vw,200px);line-height:.86;text-transform:uppercase;letter-spacing:-.03em}
+.hero h1 span{display:block;overflow:hidden}.hero h1 span i{display:block;font-style:normal;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(1) i{animation-delay:.75s}.hero h1 span:nth-child(2) i{animation-delay:.9s;color:transparent;-webkit-text-stroke:2px #fff}
+@keyframes up{from{transform:translateY(105%)}}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px;margin-top:clamp(28px,4vw,48px);animation:fade 1s 1.2s both}@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.hrow p{font-size:clamp(18px,2vw,22px);max-width:34ch}.hrow p b{color:var(--blush);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid #ffffff40;border-radius:99px;font-size:15px;background:#ffffff10}
+.pill i{flex:none;width:9px;height:9px;border-radius:50%;background:#5dffa8;box-shadow:0 0 0 4px #5dffa833;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #5dffa800}}
 </style>
-<header class="hero" id="top">
-<nav><b>Aarchi Mistry</b><a href="#amica">Amica</a><a href="#booking">Room booking</a><a href="#music">Music Memory</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/aarchi-mistry-32764a327">LinkedIn</a></nav>
-<div class="say"><h1>Hi, I’m Aarchi. I design and build apps people enjoy using.</h1>
-<p>Third-year computer science student at MacEwan University, minoring in digital experience design. Based in Edmonton, looking for a summer 2027 internship.</p></div>
-<div class="scene" id="scene"><svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-label="Animated illustration of a snowy river valley at sunset with a bridge and floating music pins" role="img">
-<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc79a"/><stop offset="1" stop-color="#e9748a"/></linearGradient>
-<g id="pin"><path d="M0 0C-12-24-34-40-34-64a34 34 0 0 1 68 0C34-40 12-24 0 0Z" fill="#d93a24"/><path d="M0 0C12-24 34-40 34-64A34 34 0 0 0 8-97C24-70 18-36 0 0Z" fill="#a82415"/><circle cy="-64" r="23" fill="#fff6e4"/><path d="M-6-52v-24l15-4v24" fill="none" stroke="#2b1230" stroke-width="4"/><ellipse cx="-10" cy="-52" rx="6" ry="4.5" fill="#2b1230"/><ellipse cx="5" cy="-56" rx="6" ry="4.5" fill="#2b1230"/></g>
-<g id="tr"><path d="M0-92 22-48H13L30-14H-30L-13-48H-22Z" fill="#4b2350"/><path d="M0-92 22-48H13L30-14H4Z" fill="#371640"/><path d="M0-92 10-72-2-64-9-74Z" fill="#fff6e4"/><path d="M-4-14H4V0H-4Z" fill="#2b1230"/></g></defs>
-<g class="lay" data-d="6"><circle class="sunc" cx="820" cy="170" r="96" fill="#fff0c4"/></g>
-<g class="lay" data-d="12"><path d="M0 230h90v-40h44v-34h52v60h40v-84h46v96h50v-52h58v66h70v-30h40v44H0Z" fill="#e8794f"/></g>
-<g class="lay" data-d="20"><path d="M-40 250C200 200 380 260 600 232S1000 196 1240 244V360H-40Z" fill="#b5486a"/></g>
-<g class="lay" data-d="28"><path d="M-40 306C260 266 420 316 640 298S1010 266 1240 300V480H-40Z" fill="url(#w)"/>
-<path d="M690 316C560 356 620 386 480 416S300 456 260 486H900C860 436 760 416 780 376S860 336 820 312Z" fill="#ffe3b8"/>
-<g stroke="#2b1230" fill="none"><path d="M340 252H1130" stroke-width="9"/><path d="M340 288H1130" stroke-width="6"/><path d="M340 288l36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 36 36 36-36 34 36" stroke-width="4"/><path d="M448 288l-12 96M472 288l12 96M664 288l-12 70M688 288l12 70M880 288l-12 62M904 288l12 62M1060 288l-10 50M1084 288l10 50" stroke-width="7"/></g>
-<g class="pinb"><use href="#pin" transform="translate(600 246) scale(.8)"/></g></g>
-<g class="lay" data-d="44"><path d="M-40 356C130 336 260 366 400 416S500 466 520 486H-40Z" fill="#fff6e4"/><path d="M-40 416C140 388 280 416 400 486H-40Z" fill="#f6cdb8"/>
-<path d="M1240 336C1060 332 960 366 860 416S770 466 750 486h490Z" fill="#fff6e4"/><path d="M1240 406C1080 406 980 436 910 486h330Z" fill="#f6cdb8"/>
-<use href="#tr" x="60" y="388"/><use href="#tr" transform="translate(128 378) scale(1.25)"/><use href="#tr" x="300" y="418"/><use href="#tr" transform="translate(1130 388) scale(1.3)"/><use href="#tr" x="1062" y="396"/><use href="#tr" transform="translate(930 432) scale(.9)"/>
-<g class="pinb"><use href="#pin" x="226" y="400"/></g><g class="pinb"><use href="#pin" transform="translate(1000 408) scale(1.1)"/></g></g>
-</svg></div>
-<div class="snow" id="snow"></div>
-<a class="cue" href="#amica">Scroll to explore ↓</a>
-</header>
+<div class="curtain" aria-hidden="true"><i></i><i></i></div>
+<nav aria-label="Main"><b>Aarchi<span>.</span></b><a href="#amica">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<header class="hero" id="top"><div class="mesh" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+<div class="hcopy"><h1 aria-label="Aarchi Mistry"><span><i>Aarchi</i></span><span><i>Mistry</i></span></h1>
+<div class="hrow"><p>UI/UX designer and front-end developer. <b>I design apps people enjoy using, then help build them.</b></p><span class="pill"><i></i>Open to summer 2027 internships · Edmonton or remote</span></div></div></header>
+
+<style>
+.marq{background:var(--pink);color:var(--ink);overflow:hidden;padding:18px 0}
+.track{display:flex;width:max-content;animation:slide 28s linear infinite}.track span{font:800 clamp(22px,3vw,34px) Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;white-space:nowrap;padding-right:28px}
+.track span::after{content:"✦";margin-left:28px;color:var(--navy)}@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <main>
 <style>
-.amica{background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 12%,#fffa,transparent),radial-gradient(1px 1px at 40% 70%,#fff6,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff8,transparent),radial-gradient(900px 500px at 90% 0%,#5a2150,transparent),var(--deep);background-size:220px 220px,300px 300px,260px 260px,340px 340px,auto,auto;color:var(--cream)}
-.amica .tag{background:var(--sun);color:var(--plum)}
-.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px clamp(28px,6vw,90px);align-items:center}
-.amica p+p{margin-top:14px}.feat{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.feat span{border:1.5px solid #fff3df55;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s}.feat span:hover{background:var(--sun);color:var(--plum);border-color:var(--sun)}
-.nums{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:30px}.nums p{font-size:15px;max-width:11em}.nums b{display:block;font:700 clamp(40px,5vw,58px)/1 "Familjen Grotesk",sans-serif;color:var(--sun)}
-.stage{display:grid;justify-items:center;gap:18px}
-.phone{position:relative;width:min(290px,78vw);aspect-ratio:9/18;border-radius:42px;background:#120714;padding:12px;box-shadow:0 30px 80px #0009,0 0 0 2px #ffffff22,0 0 90px #ffb62733;transition:transform .5s}
-.phone:hover{transform:rotate(-2deg) translateY(-6px)}
-.scr{position:absolute;inset:12px;border-radius:32px;overflow:hidden;transition:opacity .45s,transform .45s}
-.wx{background:linear-gradient(180deg,#6cc4ff,#bfe6ff 60%,#fff3df 60%);color:var(--plum);padding:34px 20px}
-.wx .cl{position:relative;height:90px}.wx .cl i{position:absolute;left:12px;top:6px;width:70px;height:70px;border-radius:50%;background:var(--sun);animation:glow 3s infinite alternate}
-.wx .cl b{position:absolute;left:46px;top:34px;width:110px;height:44px;border-radius:30px;background:#fff;animation:drift 5s ease-in-out infinite alternate}@keyframes drift{to{translate:22px 0}}
-.wx h3{font-size:64px;margin-top:8px}.wx small{display:block;font-weight:600}
-.days{display:flex;justify-content:space-between;margin-top:54px;font-size:13px;font-weight:700;text-align:center}.days i{display:block;width:22px;height:22px;border-radius:50%;background:var(--sun);margin:6px auto 0}
-.kit{background:#2b1230;color:var(--cream);padding:26px 16px;opacity:0;transform:scale(.94);pointer-events:none}
-.kit .em{background:var(--hot);border-radius:16px;padding:16px;font:700 20px "Familjen Grotesk",sans-serif;text-align:center;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid span{background:#ffffff14;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;text-align:center}
-.qx{position:absolute;right:14px;bottom:14px;background:var(--coral);color:#fff;font-size:13px;min-height:38px;padding:0 14px}
-.phone.open .wx{opacity:0;transform:scale(1.04);pointer-events:none}.phone.open .kit{opacity:1;transform:none;pointer-events:auto}
-#peek{background:var(--sun);color:var(--plum)}.stage small{font-size:13px;opacity:.8;text-align:center;max-width:30ch}
-@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.amica{background:var(--navy)}
+.ahead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(40px,6vw,80px)}
+.ahead h2{font-size:clamp(56px,10vw,150px);text-transform:uppercase}.ahead p{color:#ffffffb3;max-width:36ch}
+.sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px clamp(30px,6vw,100px)}
+.panels>div{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:16px;border-left:2px solid var(--line);padding-left:clamp(20px,3vw,36px);transition:border-color .4s,opacity .4s;opacity:.4}
+.panels>div.on{border-color:var(--pink);opacity:1}.panels h3{font-size:clamp(26px,3.2vw,40px)}
+.panels p{color:#ffffffcc}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:7px 13px;border-radius:99px;background:#ffffff12;border:1px solid var(--line);font-size:14px}
+.nums{display:flex;flex-wrap:wrap;gap:18px 44px}.nums p b{display:block;font:800 clamp(44px,5vw,64px)/1 Archivo,sans-serif;font-stretch:125%;background:linear-gradient(90deg,var(--sky),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums p{font-size:14px;color:#ffffffb3;max-width:11em}
+.team{font-size:14px;color:#ffffff99!important}
+.stage{position:sticky;top:90px;height:calc(100vh - 120px);max-height:760px;display:grid;place-items:center;align-content:center;gap:18px}
+.phone{position:relative;width:min(290px,72vw);aspect-ratio:9/18.5;border-radius:44px;background:#02030c;padding:11px;box-shadow:0 40px 100px #0009,0 0 0 1.5px #ffffff2a,0 0 120px #4f6bff55,0 0 220px #ff4fa333}
+.scr{position:absolute;inset:11px;border-radius:34px;overflow:hidden;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wx{background:linear-gradient(170deg,#5e8bff,#a9c8ff 58%,#eef3ff 58%);color:#0a0f2e;padding:34px 20px}
+.sun{position:relative;height:88px}.sun i{position:absolute;left:10px;top:6px;width:66px;height:66px;border-radius:50%;background:#ffd24d}.sun b{position:absolute;left:42px;top:34px;width:110px;height:42px;border-radius:30px;background:#fff;animation:cl 5s ease-in-out infinite alternate}@keyframes cl{to{translate:22px 0}}
+.wx h4{font:800 66px/1 Archivo,sans-serif;margin:10px 0 4px}.wx small{font-weight:600;font-size:14px}
+.days{display:flex;justify-content:space-between;margin-top:56px;font-size:13px;font-weight:600;text-align:center}.days i{display:block;width:22px;height:22px;border-radius:50%;background:#ffd24d;margin:6px auto 0}
+.kit{background:#11163d;padding:26px 15px;opacity:0;transform:scale(.92)}
+.kit .em{background:var(--pink);color:#fff;border-radius:16px;padding:16px;font:800 20px Archivo,sans-serif;font-stretch:115%;text-align:center;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid span{background:#ffffff12;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600;text-align:center}
+.qx{position:absolute;right:14px;bottom:14px;background:#ff8a3d;color:#fff;font-size:13px;min-height:36px;padding:0 14px}
+.phone[data-s="1"] .wx,.phone[data-s="2"] .wx{opacity:0;transform:scale(1.06)}.phone[data-s="1"] .kit,.phone[data-s="2"] .kit{opacity:1;transform:none}
+.phone[data-s="2"] .qx{animation:pulse2 1.4s infinite}@keyframes pulse2{50%{box-shadow:0 0 0 10px #ff8a3d00}0%,100%{box-shadow:0 0 0 0 #ff8a3daa}}
+#peek{background:#fff;color:var(--navy)}.stage small{font-size:13px;color:#ffffff99;text-align:center;max-width:30ch}
+@media(max-width:820px){.sticky{grid-template-columns:minmax(0,1fr)}.stage{position:static;height:auto;order:-1}.panels>div{min-height:0;padding-block:24px;opacity:1}}
 </style>
-<section class="band amica" id="amica"><div class="in split"><div>
-<span class="tag">Front-end developer · Team of 5 · Fall 2026</span>
-<h2>A safety app hidden inside a weather app</h2>
-<p style="margin-top:20px">People in unsafe relationships often can’t keep a safety app on their phone, because someone might check it. Our five-person Scrum team built Amica, which looks and works like an everyday weather app. Only the owner, with a private code, can reach the safety tools behind it.</p>
-<p>I was the front-end developer, building the screens people see and touch, and I also worked on the back end.</p><p style="font-size:15px;opacity:.8">Team Cookie Scrums: Kade, Jassi, Rahil, Khoan and me. Built for CMPT 395 at MacEwan University.</p>
-<div class="feat"><span>Emergency alerts by app, text and email</span><span>Silent alerts</span><span>Check-in timer</span><span>Live location with a time limit</span><span>Private notes and documents</span><span>Secure messaging</span><span>Local help directory</span><span>Admin web portal</span></div>
-<div class="nums"><p><b data-n="27">27</b>of 27 project requirements met</p><p><b data-n="11">11</b>extra features beyond the brief</p><p><b data-n="5">5</b>teammates, one term</p></div></div>
-<div class="stage"><div class="phone" id="phone">
-<div class="scr wx" aria-hidden="false"><div class="cl"><i></i><b></b></div><h3>-8°</h3><small>Edmonton · Sunny, light wind</small><div class="days"><span>Mon<i></i></span><span>Tue<i></i></span><span>Wed<i style="background:#b8c4d4"></i></span><span>Thu<i></i></span></div></div>
-<div class="scr kit" aria-hidden="true"><div class="em">Emergency</div><div class="grid"><span>Notes</span><span>Messages</span><span>Contacts</span><span>Resources</span><span>Documents</span><span>Location</span><span>Emergency inbox</span><span>Settings</span></div><button class="qx" id="qx" tabindex="-1">Quick Exit</button></div>
+<section class="band amica" id="amica"><div class="in">
+<div class="ahead"><div><div class="kick">Featured project · Android · Fall 2026</div><h2 class="wipe">Amica</h2></div><p>A safety app hidden inside a weather app. Front-end developer on a five-person Scrum team.</p></div>
+<div class="sticky"><div class="panels" id="panels">
+<div data-s="0"><h3>The problem</h3><p>People in unsafe relationships often can’t keep a safety app on their phone. Someone might check it, take it or look over their shoulder.</p></div>
+<div data-s="1"><h3>The disguise</h3><p>Amica looks and works like an everyday weather app. Only the owner, with a private code, can reach the safety tools behind it.</p><div class="chips"><span>Emergency alerts</span><span>Silent alerts</span><span>Check-in timer</span><span>Live location</span><span>Private notes</span><span>Secure messaging</span><span>Local help directory</span><span>Admin web portal</span></div></div>
+<div data-s="2"><h3>My role</h3><p>As front-end developer, I built the screens people see and touch, and I also worked on the back end. Every private screen has a one-tap Quick Exit back to the weather.</p>
+<div class="nums"><p><b>27/27</b>project requirements met</p><p><b>11</b>extra features beyond the brief</p></div>
+<p class="team">Team Cookie Scrums: Kade, Jassi, Rahil, Khoan and me. CMPT 395, MacEwan University.</p></div>
 </div>
+<div class="stage"><div class="phone" id="phone" data-s="0">
+<div class="scr wx"><div class="sun"><i></i><b></b></div><h4>-8°</h4><small>Edmonton · Sunny, light wind</small><div class="days"><span>Mon<i></i></span><span>Tue<i></i></span><span>Wed<i style="background:#b9c4dc"></i></span><span>Thu<i></i></span></div></div>
+<div class="scr kit"><div class="em">Emergency</div><div class="grid"><span>Notes</span><span>Messages</span><span>Contacts</span><span>Resources</span><span>Documents</span><span>Location</span><span>Emergency inbox</span><span>Settings</span></div><button class="qx" id="qx" type="button" tabindex="-1">Quick Exit</button></div></div>
 <button id="peek" type="button">Peek behind the weather</button>
-<small>A simplified recreation, not real app screens. It doesn’t show how Amica is unlocked.</small></div></div></section>
+<small>A simplified recreation, not real app screens. It doesn’t show how Amica is unlocked.</small></div>
+</div></div></section>
 
 <style>
-.booking{background:var(--sun)}.booking .tag{background:var(--plum);color:var(--sun)}
-.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;position:relative}
-.steps button{width:100%;min-height:96px;border-radius:16px;background:var(--cream);color:var(--plum);text-align:left;padding:12px;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.steps button i{font-style:normal;font:700 22px "Familjen Grotesk",sans-serif}
-.steps .bad button{background:var(--hot);color:#fff}.steps .ok button{background:var(--mint)}
-.steps button[aria-pressed=true]{outline:4px solid var(--plum);outline-offset:3px;transform:translateY(-4px)}
-.detail{margin-top:22px;background:var(--plum);color:var(--cream);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;min-height:170px}
-.detail h3{color:var(--sun)}.detail q{display:block;font:600 clamp(19px,2.2vw,24px)/1.3 "Familjen Grotesk",sans-serif}.detail .who{font-size:14px;opacity:.75;margin-top:8px}
-.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;font-weight:600}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
-@media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps button{min-height:72px}}@media(max-width:860px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}}
+.book{background:var(--ice);color:var(--navy);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0}
+.book .kick{color:var(--blue)}.book p{color:#0a0f2ecc}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.steps button{width:100%;min-height:110px;border-radius:18px;background:#fff;color:var(--navy);text-align:left;padding:14px 12px;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border:1.5px solid #0a0f2e1a}
+.steps button i{font:800 24px Archivo,sans-serif;font-style:normal;font-stretch:125%}
+.steps .bad button{background:var(--pink);color:#fff;border-color:transparent}.steps .ok button{background:var(--blue);color:#fff;border-color:transparent}
+.steps button[aria-pressed=true]{transform:translateY(-6px);box-shadow:0 14px 30px #0a0f2e33;outline:3px solid var(--navy);outline-offset:3px}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;font-weight:600}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.detail{margin-top:26px;background:var(--navy);color:#fff;border-radius:26px;padding:clamp(22px,3vw,38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;min-height:180px}
+.detail h3{color:var(--blush)}.detail p{color:#ffffffcc!important}.detail q{display:block;font:700 clamp(20px,2.2vw,26px)/1.25 Archivo,sans-serif;font-stretch:110%}.detail .who{font-size:14px;color:#ffffff99!important;margin-top:10px}
+.detail.swap{animation:sw .45s ease}@keyframes sw{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button{min-height:80px}}
 </style>
-<section class="band booking" id="booking"><div class="in">
-<span class="tag">Usability research · Survey · July 2026</span>
-<h2>Why booking a study room felt harder than it should</h2>
-<p style="margin-top:18px">I wrote a nine-question survey asking students to walk through MacEwan’s room booking system and say where they got stuck. Three students gave full answers. Tap each step of the journey to see what they told me.</p>
+<section class="band book" id="booking"><div class="in">
+<div class="kick">Usability research · Survey · July 2026</div>
+<h2 class="wipe">Why booking a study room felt hard</h2>
+<p style="margin-top:22px" class="rise">I wrote a nine-question survey asking students to walk through MacEwan’s room booking system and say where they got stuck. Three students gave full answers. Tap each step of the journey to see what they told me.</p>
 <ol class="steps" id="steps"></ol>
-<div class="key"><span><i style="background:var(--hot)"></i>Friction reported</span><span><i style="background:var(--mint)"></i>Worked well</span><span><i style="background:var(--cream)"></i>No issues raised</span></div>
+<div class="key"><span><i style="background:var(--pink)"></i>Friction reported</span><span><i style="background:var(--blue)"></i>Worked well</span><span><i style="background:#fff;border:1.5px solid #0a0f2e33"></i>No issues raised</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
 </div></section>
 
 <style>
-.music{background:linear-gradient(160deg,#3b1640,#2b1230 50%,#1a0a1f);color:var(--cream)}.music .tag{background:var(--rose);color:var(--plum)}
-.map{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto;border-radius:32px;overflow:hidden;background:#ffd9a8;box-shadow:0 30px 70px #0008}
+.music{background:linear-gradient(135deg,#ff4fa3,#c447ff 45%,#4f6bff);color:#fff}
+.music .kick{color:#fff}.music .kick::before{background:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px clamp(30px,6vw,96px);align-items:center}
+.music p+p{margin-top:14px}
+.map{position:relative;aspect-ratio:1;max-width:470px;width:100%;margin:auto;border-radius:36px;overflow:hidden;background:#0a0f2e;box-shadow:0 40px 90px #0a0f2e66}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
-.map button.p{position:absolute;width:56px;height:70px;min-height:0;padding:0;background:none;translate:-50% -100%}
-.map button.p svg{position:static}.map button.p[aria-pressed=true]{transform:scale(1.25)}
-.map button.p:hover{transform:scale(1.15)}
-.card{margin-top:24px;background:#ffffff12;border:1.5px solid #fff3df33;border-radius:22px;padding:20px;display:flex;gap:18px;align-items:center}
-.eq{display:flex;gap:4px;align-items:flex-end;height:44px;flex:none}.eq i{width:7px;background:var(--sun);border-radius:3px;height:30%;animation:eq .9s ease-in-out infinite alternate;animation-play-state:paused}
+.map button.p{position:absolute;width:54px;height:66px;min-height:0;padding:0;background:none;translate:-50% -100%}.map button.p svg{position:static}
+.map button.p[aria-pressed=true]{transform:scale(1.25)}
+.card{margin-top:26px;background:#ffffff22;border:1px solid #ffffff55;border-radius:22px;padding:18px 20px;display:flex;gap:18px;align-items:center}
+.eq{display:flex;gap:4px;align-items:flex-end;height:42px;flex:none}.eq i{width:7px;background:#fff;border-radius:3px;height:30%;animation:eq .9s ease-in-out infinite alternate;animation-play-state:paused}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
-.card.on .eq i{animation-play-state:running}@keyframes eq{to{height:100%}}
-.card b{display:block;font:700 20px "Familjen Grotesk",sans-serif}.card span{font-size:15px;opacity:.85}
-.music p+p{margin-top:14px}.music small{display:block;margin-top:10px;font-size:13px;opacity:.7}
+.card.on .eq i{animation-play-state:running}@keyframes eq{to{height:100%}}.card b{display:block;font:800 19px Archivo,sans-serif;font-stretch:115%}.card span{font-size:15px}
+.music small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+.other{background:var(--navy);padding-block:clamp(44px,6vw,80px)}.other .in{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:16px 48px;align-items:baseline}
+.other h2{font-size:clamp(26px,3vw,36px)}.other p{color:#ffffffb3;margin-top:8px}
+@media(max-width:780px){.split,.other .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band music" id="music"><div class="in split">
-<div><span class="tag">UI/UX design · Team project · Summer 2026</span>
-<h2>Songs that remember where you were</h2>
-<p style="margin-top:20px">Some songs belong to a place: a bus route, a riverside trail, a kitchen at home. Our team asked how a music app could make those moments easier to keep and come back to.</p>
-<p>We framed the problem with “How might we” questions, mapped user flows and built an interactive Figma prototype where listeners pin songs to places and revisit them as memories.</p>
+<div><div class="kick">UI/UX design · Team project · Summer 2026</div><h2 class="wipe">Music Memory</h2>
+<p style="margin-top:22px" class="rise">Some songs belong to a place: a bus route, a riverside trail, a kitchen at home. Our team asked how a music app could help listeners keep those moments and come back to them.</p>
+<p class="rise">We framed the problem with “How might we” questions, mapped user flows and built an interactive Figma prototype where listeners pin songs to places and revisit them as memories.</p>
 <div class="card" id="card"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><b id="mt">Tap a pin on the map</b><span id="md">Each pin holds a memory tied to a place.</span></div></div>
 <small>A simplified recreation with example memories, not screens from the prototype.</small></div>
-<div class="map" id="map"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M-5 290C90 240 130 320 220 270S330 160 405 180V260C330 240 290 330 220 352S90 340-5 380Z" fill="#e9748a"/><path d="M0 110 400 60M90 0 130 400M290 0 270 400M0 220 400 160" stroke="#fff6e4" stroke-width="12"/><path id="route" d="M84 330C110 240 190 240 206 196S300 150 312 108" fill="none" stroke="#2b1230" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/></svg></div>
+<div class="map" id="map"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="rv" x1="0" x2="1"><stop stop-color="#4f6bff"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient></defs><path d="M-5 290C90 240 130 320 220 270S330 160 405 180V260C330 240 290 330 220 352S90 340-5 380Z" fill="url(#rv)" opacity=".85"/><path d="M0 110 400 60M90 0 130 400M290 0 270 400M0 220 400 160" stroke="#ffffff22" stroke-width="12"/><path d="M84 330C110 240 190 240 206 196S300 150 312 108" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg></div>
 </div></section>
 
-<style>
-.other{background:var(--coral);color:var(--plum);padding-block:clamp(36px,5vw,64px)}.other .in{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:16px 48px;align-items:baseline}
-.other h2{font-size:clamp(26px,3.4vw,36px)}@media(max-width:700px){.other .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band other"><div class="in"><h2>Other work</h2><div><h3>Coinamatic laundry app redesign</h3><p style="margin-top:8px">Team concept, 2026. We listed usability issues in the existing laundry app and reworked its layouts and flows in Figma through rounds of feedback. A student project, not affiliated with Coinamatic.</p></div></div></section>
+<section class="band other"><div class="in"><h2>Also</h2><div><h3>Coinamatic laundry app redesign</h3><p>Team concept, 2026. We listed usability issues in the existing laundry app and reworked its layouts and flows in Figma through rounds of feedback. A student project, not affiliated with Coinamatic.</p></div></div></section>
 
 <style>
-.about{background:var(--cream)}.about .tag{background:var(--sun)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chips span{padding:10px 16px;border-radius:14px;font-weight:700;background:#fff;box-shadow:0 2px 0 var(--plum);border:2px solid var(--plum);transition:transform .2s,background .2s}
-.chips span:hover{transform:rotate(-3deg) scale(1.06);background:var(--sun)}.chips .c{background:var(--mint)}.chips .r{background:#ffd0c4}
-.tl{list-style:none;padding:0;margin:0;border-left:4px solid var(--plum)}.tl li{position:relative;padding:0 0 22px 24px}
-.tl li::before{content:"";position:absolute;left:-13px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--hot);border:4px solid var(--cream)}
-.tl b{display:block;font:700 19px "Familjen Grotesk",sans-serif}.tl span{font-size:15px}
-.gpa{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}.gpa p b{display:block;font:700 46px/1 "Familjen Grotesk",sans-serif;color:var(--hot)}
+.about{background:var(--ice);color:var(--navy);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0}
+.about .kick{color:var(--blue)}.about p{color:#0a0f2ecc;font-size:clamp(18px,1.8vw,21px)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.skills div{background:#fff;border-radius:22px;padding:22px;border:1.5px solid #0a0f2e14;transition:transform .3s,box-shadow .3s}.skills div:hover{transform:translateY(-6px);box-shadow:0 20px 40px #4f6bff26}
+.skills b{display:block;font:800 14px Archivo,sans-serif;font-stretch:125%;color:var(--pink);margin-bottom:10px}.skills span{font-size:16px;font-weight:500}
+@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band about" id="about"><div class="in split" style="align-items:start">
-<div><span class="tag">About me</span><h2>Design skills on a computer science base</h2>
-<p style="margin-top:18px">I like the moment a confusing screen becomes obvious. Computer science teaches me how apps are built, and design teaches me how they feel to use. I’m in my third year at MacEwan University, studying computer science with minors in digital experience design and mathematics, and I earned First Class Standing in 2025 and 2026.</p></div>
-<div><h3>What I work with</h3><div class="chips"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>User flows</span><span class="r">User surveys</span><span class="r">Usability review</span><span class="c">Front-end development</span><span class="c">Python</span><span class="c">SQL</span></div></div>
+<section class="band about" id="about"><div class="in">
+<div class="kick">About me</div>
+<h2 class="wipe">Design skills on a computer science base</h2>
+<p style="margin-top:24px" class="rise">I like the moment a confusing screen becomes obvious. Computer science teaches me how apps are built, and design teaches me how they feel to use. I’m in my third year at MacEwan University in Edmonton, studying computer science with minors in digital experience design and mathematics, with First Class Standing in 2025 and 2026.</p>
+<div class="skills"><div><b>Design</b><span>Figma, wireframing, prototyping, user flows</span></div><div><b>Research</b><span>User surveys, usability reviews, problem framing</span></div><div><b>Build</b><span>Front-end development, Android, Python, SQL</span></div></div>
 </div></section>
 </main>
 
 <style>
-.contact{background:radial-gradient(700px 400px at 15% 110%,#e9748a88,transparent),radial-gradient(600px 400px at 90% -10%,#ffb62755,transparent),var(--plum);color:var(--cream);text-align:center}
-.contact h2{font-size:clamp(36px,6vw,64px);max-width:16ch;margin:auto}.contact p{margin:18px auto 0}
-.mail{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:30px;position:relative}
-.mail a{font:700 clamp(22px,4vw,40px) "Familjen Grotesk",sans-serif;overflow-wrap:anywhere;text-decoration-color:var(--sun);text-underline-offset:6px}
-#copy{background:var(--sun);color:var(--plum)}.links{display:flex;justify-content:center;gap:12px;margin-top:22px}.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:2px solid var(--cream);border-radius:99px;font-weight:700;text-decoration:none}.links a:hover{background:var(--cream);color:var(--plum)}.contact small{display:block;margin-top:60px;font-size:14px;opacity:.7}
+.contact{background:var(--ink);overflow:hidden;text-align:center;padding-block:clamp(90px,12vw,180px)}
+.contact .mesh{opacity:.55}.contact h2{position:relative;font-size:clamp(56px,13vw,210px);text-transform:uppercase;letter-spacing:-.03em;line-height:.86}
+.contact h2 span{color:transparent;-webkit-text-stroke:2px #fff}
+.contact p{position:relative;margin:26px auto 0;color:#ffffffcc}
+.mail{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.mail a,.mail button{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid #ffffff55;background:#ffffff10;color:#fff;font-size:16px}
+.mail .pri{background:#fff;color:var(--navy);border-color:#fff;overflow-wrap:anywhere}.mail a:hover,.mail button:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.contact small{position:relative;display:block;margin-top:70px;font-size:14px;color:#ffffff80}
 </style>
-<footer class="band contact" id="contact"><div class="in">
-<h2>Let’s build something people love using</h2>
-<p>I’m looking for a summer 2027 internship in UI/UX, web or software. Available full-time May to August, in Edmonton or remote.</p>
-<div class="mail" id="mail"><a href="mailto:aarchimistry17@gmail.com">aarchimistry17@gmail.com</a><button id="copy" type="button">Copy email</button></div>
-<div class="links"><a href="https://www.linkedin.com/in/aarchi-mistry-32764a327">LinkedIn</a><a href="https://github.com/aarchimistry">GitHub</a></div>
-<small>Aarchi Mistry · Edmonton, Alberta</small></div></footer>
+<footer class="band contact" id="contact"><div class="mesh" aria-hidden="true"></div>
+<h2>Let’s <span>talk</span></h2>
+<p>Looking for a summer 2027 internship in UI/UX, web or software. Available full-time May to August, in Edmonton or remote.</p>
+<div class="mail"><a class="pri" href="mailto:aarchimistry17@gmail.com">aarchimistry17@gmail.com</a><button id="copy" type="button">Copy email</button><a href="https://aarchimistry.github.io/Aarchi_Mistry_Resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/aarchi-mistry-32764a327">LinkedIn</a><a href="https://github.com/aarchimistry">GitHub</a></div>
+<small>Aarchi Mistry · Edmonton, Alberta</small></footer>
 
 <script>
 {
-const $=id=>document.getElementById(id);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cur=document.querySelector('.curtain');if(still)cur.remove();else setTimeout(()=>cur.remove(),1400);
 
-/* rotating word */
+const words=['Figma','User research','Prototyping','Front-end','Android','Interaction design','SQL','Usability testing'];
+const t=words.map(w=>`<span>${w}</span>`).join('');$('track').innerHTML=t+t;
 
+const hero=$('top');if(!still&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')});
 
-/* parallax + glow */
-const hero=$('top'),lays=[...document.querySelectorAll('.lay')];
-if(!still&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-hero.style.setProperty('--x',(x+.5)*100+'%');hero.style.setProperty('--y',(y+.5)*100+'%');lays.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate(${-x*d}px,${-y*d*.4}px)`})});
+const ph=$('phone'),peek=$('peek'),qx=$('qx'),panels=[...document.querySelectorAll('#panels>div')];
+const setS=s=>{ph.dataset.s=s;const open=s>0;qx.tabIndex=open?0:-1;peek.textContent=open?'Back to the weather':'Peek behind the weather';panels.forEach(p=>p.classList.toggle('on',+p.dataset.s===s))};
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});
+panels.forEach(p=>pio.observe(p));setS(0);
+peek.addEventListener('click',()=>setS(+ph.dataset.s>0?0:1));qx.addEventListener('click',()=>{setS(0);peek.focus()});
 
-/* snow */
-if(!still){const s=$('snow');s.innerHTML=Array.from({length:40},()=>{const z=2+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('')}
-
-/* Amica phone */
-const ph=$('phone'),peek=$('peek'),qx=$('qx'),kit=ph.querySelector('.kit'),wx=ph.querySelector('.wx');
-const setOpen=o=>{ph.classList.toggle('open',o);kit.setAttribute('aria-hidden',!o);wx.setAttribute('aria-hidden',o);qx.tabIndex=o?0:-1;peek.textContent=o?'Back to the weather':'Peek behind the weather'};
-peek.addEventListener('click',()=>setOpen(!ph.classList.contains('open')));qx.addEventListener('click',()=>{setOpen(false);peek.focus()});
-
-/* count up */
-const nums=[...document.querySelectorAll('[data-n]')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||still)return;io.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now();
-const step=t=>{const k=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
-nums.forEach(n=>io.observe(n));
-
-/* booking journey */
 const S=[
 {t:'Log in through the portal',k:'',h:'A familiar start',d:'Students sign in through MacEwan’s student portal before they can book anything.',q:'I open the site through My Portal, then log in using my MacEwan account.',w:'Regular user'},
 {t:'Find “New booking”',k:'bad',h:'No clear way in',d:'The landing page showed paragraphs of instructions but no button to reserve. Students had to find the option in a side menu.',q:'I didn’t see any call to action button to reserve a room.',w:'Occasional user'},
 {t:'Choose a duration',k:'bad',h:'One screen at a time',d:'Every choice sits on its own screen with its own Continue button, which felt slow next to the older one-page version.',q:'The new version seems a bit overwhelming with a continue button for every step.',w:'Regular user'},
 {t:'Choose a time',k:'bad',h:'More Continue buttons',d:'The extra steps made quick bookings feel like a hassle, even for someone who books often.',q:'If I see these many steps I would not want to go through the hassle.',w:'Regular user'},
-{t:'Choose a day',k:'bad',h:'Colours changed meaning',d:'Available days used to show in green. Now they show in yellow, which confused a returning user. Rooms were also often fully booked.',q:'I don’t like that the available room days are highlighted in yellow instead of green now.',w:'Regular user'},
+{t:'Choose a day',k:'bad',h:'Colours changed meaning',d:'Available days used to show in green and now show in yellow, which confused a returning user. Rooms were also often fully booked.',q:'I don’t like that the available room days are highlighted in yellow instead of green now.',w:'Regular user'},
 {t:'Pick a room',k:'',h:'Wanting to see the room',d:'Students asked for a photo of each room and a list of what it contains, such as a TV.',q:'I would just expect a picture of the room and which features it contains.',w:'Regular user'},
 {t:'Confirm',k:'ok',h:'What worked',d:'The booking summary on the right and the progress bar both helped. Students also expected a confirmation email and a reminder.',q:'It shows you the booking summary on the right side of the screen. This saves me time.',w:'Regular user'},
 {t:'Check “My bookings”',k:'bad',h:'No way to change plans',d:'Students liked seeing past and upcoming bookings, but one could not cancel a booking that clashed with someone else’s.',q:'Someone booked at the same time and it didn’t allow me to cancel mine.',w:'Student who books to study'}];
 const st=$('steps'),dt=$('detail');
 st.innerHTML=S.map((s,i)=>`<li class="${s.k}"><button type="button" aria-pressed="false" data-i="${i}"><i>${i+1}</i>${s.t}</button></li>`).join('');
 const show=i=>{const s=S[i];st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
-dt.innerHTML=`<div><h3>Step ${i+1}: ${s.h}</h3><p style="margin-top:10px">${s.d}</p></div><div><q>${s.q}</q><p class="who">${s.w}, from my survey (lightly edited)</p></div>`};
+dt.innerHTML=`<div><h3>Step ${i+1}: ${s.h}</h3><p style="margin-top:12px">${s.d}</p></div><div><q>${s.q}</q><p class="who">${s.w}, from my survey (lightly edited)</p></div>`;dt.classList.remove('swap');void dt.offsetWidth;dt.classList.add('swap')};
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(1);
 
-/* music map */
 const M=[{x:21,y:83,t:'The bus to campus',d:'The album that got you through every winter morning commute.'},{x:51.5,y:49,t:'The river valley trail',d:'A summer walk with friends, and the song someone kept replaying.'},{x:78,y:27,t:'Home, Sunday evening',d:'The song that was always playing while dinner was made.'}];
-const map=$('map'),card=$('card'),pinSvg=`<svg viewBox="-36 -100 72 104" width="56" height="70"><path d="M0 0C-12-24-34-40-34-64a34 34 0 0 1 68 0C34-40 12-24 0 0Z" fill="#d93a24"/><circle cy="-64" r="23" fill="#fff6e4"/><path d="M-6-52v-24l15-4v24" fill="none" stroke="#2b1230" stroke-width="4"/><ellipse cx="-10" cy="-52" rx="6" ry="4.5" fill="#2b1230"/><ellipse cx="5" cy="-56" rx="6" ry="4.5" fill="#2b1230"/></svg>`;
-map.insertAdjacentHTML('beforeend',M.map((m,i)=>`<button class="p" type="button" aria-pressed="false" aria-label="Play memory: ${m.t}" data-i="${i}" style="left:${m.x}%;top:${m.y}%">${pinSvg}</button>`).join(''));
+const map=$('map'),card=$('card'),pin=`<svg viewBox="-36 -100 72 104" width="54" height="66"><path d="M0 0C-12-24-34-40-34-64a34 34 0 0 1 68 0C34-40 12-24 0 0Z" fill="#ff4fa3"/><circle cy="-64" r="23" fill="#fff"/><path d="M-6-52v-24l15-4v24" fill="none" stroke="#0a0f2e" stroke-width="4"/><ellipse cx="-10" cy="-52" rx="6" ry="4.5" fill="#0a0f2e"/><ellipse cx="5" cy="-56" rx="6" ry="4.5" fill="#0a0f2e"/></svg>`;
+map.insertAdjacentHTML('beforeend',M.map((m,i)=>`<button class="p" type="button" aria-pressed="false" aria-label="Play memory: ${m.t}" data-i="${i}" style="left:${m.x}%;top:${m.y}%">${pin}</button>`).join(''));
 map.addEventListener('click',e=>{const b=e.target.closest('button.p');if(!b)return;const m=M[+b.dataset.i],on=b.getAttribute('aria-pressed')!=='true';
 map.querySelectorAll('button.p').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));card.classList.toggle('on',on);
 $('mt').textContent=on?m.t:'Tap a pin on the map';$('md').textContent=on?m.d:'Each pin holds a memory tied to a place.'});
 
-
-
-/* copy + confetti */
-const cp=$('copy'),mail=$('mail');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aarchimistry17@gmail.com');cp.textContent='Copied!'}catch{cp.textContent='Select the address to copy'}
-setTimeout(()=>cp.textContent='Copy email',2500)});
+const cp=$('copy');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aarchimistry17@gmail.com');cp.textContent='Copied!'}catch{cp.textContent='Select the address to copy'}setTimeout(()=>cp.textContent='Copy email',2500)});
 }
 </script>
 </body>
