@@ -79,7 +79,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 .panels p{color:#ffffffcc}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:7px 13px;border-radius:99px;background:#ffffff12;border:1px solid var(--line);font-size:14px}
 .nums{display:flex;flex-wrap:wrap;gap:18px 44px}.nums p b{display:block;font:800 clamp(44px,5vw,64px)/1 Archivo,sans-serif;font-stretch:125%;background:linear-gradient(90deg,var(--sky),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nums p{font-size:14px;color:#ffffffb3;max-width:11em}
+.nums p{font-size:14px;color:#ffffffb3;flex:none;width:min-content;min-width:11em}.nums p b{white-space:nowrap;padding-right:.06em}
 .team{font-size:14px;color:#ffffff99!important}
 .stage{--pw:clamp(256px,calc((100svh - 90px)/2.27),340px);position:sticky;top:min(80px,calc(100svh - var(--pw)*2.27 - 10px));align-self:start;display:grid;place-items:center;align-content:center;gap:18px}
 /* one Android phone for every project */
