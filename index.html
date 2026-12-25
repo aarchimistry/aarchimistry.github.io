@@ -38,7 +38,7 @@ button:hover{transform:translateY(-2px)}:focus-visible{outline:3px solid var(--p
 @keyframes open{to{transform:translateX(101%)}}@keyframes open2{to{transform:translateX(-101%)}}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:12px max(5vw,18px);background:#060920b8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav b{margin-right:auto;font:800 18px Archivo,sans-serif;font-stretch:125%}nav b span{color:var(--pink)}
-nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity:.8}nav a:hover{opacity:1;color:var(--pink)}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity:.8}nav a:hover{opacity:1;color:var(--pink)}nav .cv{opacity:1;padding:7px 18px;border-radius:99px;background:#fff;color:var(--navy);font-weight:600}nav .cv:hover{background:var(--pink);color:#fff}@media(max-width:520px){nav{column-gap:14px}nav b{font-size:16px}nav a{font-size:14px}nav .cv{padding:7px 13px}}@media(max-width:375px){nav a[href="#about"]{display:none}}
 .hero{position:relative;min-height:100svh;display:grid;align-content:end;padding:120px max(5vw,18px) clamp(40px,6vw,80px);overflow:hidden;background:var(--navy)}
 .mesh{position:absolute;inset:-20%;background:radial-gradient(38% 42% at 22% 30%,#4f6bffcc,transparent 70%),radial-gradient(34% 40% at 78% 24%,#ff4fa3b3,transparent 70%),radial-gradient(40% 40% at 60% 85%,#6a3cffaa,transparent 70%),radial-gradient(30% 30% at 12% 85%,#ff8ac499,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(4%,-3%) rotate(8deg) scale(1.08)}}
@@ -56,7 +56,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 .pill i{flex:none;width:9px;height:9px;border-radius:50%;background:#5dffa8;box-shadow:0 0 0 4px #5dffa833;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #5dffa800}}
 </style>
 <div class="curtain" aria-hidden="true"><i></i><i></i></div>
-<nav aria-label="Main"><b>Aarchi<span>.</span></b><a href="#amica">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><b>Aarchi<span>.</span></b><a href="#amica">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cv" href="Aarchi_Mistry_Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
 <header class="hero" id="top"><div class="mesh" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
 <div class="hcopy"><h1 aria-label="Aarchi Mistry"><span><i>Aarchi</i></span><span><i>Mistry</i></span></h1>
 <div class="hrow"><p>UI/UX designer and front-end developer. <b>I design apps people enjoy using, then help build them.</b></p><span class="pill"><i></i>Open to summer 2027 internships · Edmonton or remote</span></div></div></header>
@@ -260,7 +260,7 @@ const S=[
 {t:'Choose a duration',k:'bad',h:'One screen at a time',d:'Every choice sits on its own screen with its own Continue button, which felt slow next to the older one-page version.',q:'The new version seems a bit overwhelming with a continue button for every step.',w:'Regular user'},
 {t:'Choose a time',k:'bad',h:'More Continue buttons',d:'The extra steps made quick bookings feel like a hassle, even for someone who books often.',q:'If I see these many steps I would not want to go through the hassle.',w:'Regular user'},
 {t:'Choose a day',k:'bad',h:'Colours changed meaning',d:'Available days used to show in green and now show in yellow, which confused a returning user. Rooms were also often fully booked.',q:'I don’t like that the available room days are highlighted in yellow instead of green now.',w:'Regular user'},
-{t:'Pick a room',k:'',h:'Wanting to see the room',d:'Students asked for a photo of each room and a list of what it contains, such as a TV.',q:'I would just expect a picture of the room and which features it contains.',w:'Regular user'},
+{t:'Pick a room',k:'bad',h:'Wanting to see the room',d:'Students asked for a photo of each room and a list of what it contains, such as a TV.',q:'I would just expect a picture of the room and which features it contains.',w:'Regular user'},
 {t:'Confirm',k:'ok',h:'What worked',d:'The booking summary on the right and the progress bar both helped. Students also expected a confirmation email and a reminder.',q:'It shows you the booking summary on the right side of the screen. This saves me time.',w:'Regular user'},
 {t:'Check “My bookings”',k:'bad',h:'No way to change plans',d:'Students liked seeing past and upcoming bookings, but one could not cancel a booking that clashed with someone else’s.',q:'Someone booked at the same time and it didn’t allow me to cancel mine.',w:'Student who books to study'}];
 const st=$('steps'),dt=$('detail');
