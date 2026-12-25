@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://aarchimistry.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0f2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23ff4fa3'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Roboto:wght@300;400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--navy:#0a0f2e;--ink:#060920;--blue:#4f6bff;--sky:#9cc3ff;--pink:#ff4fa3;--blush:#ffd3ea;--ice:#f3f5ff;--line:#ffffff1f}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -81,18 +81,36 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 .nums{display:flex;flex-wrap:wrap;gap:18px 44px}.nums p b{display:block;font:800 clamp(44px,5vw,64px)/1 Archivo,sans-serif;font-stretch:125%;background:linear-gradient(90deg,var(--sky),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nums p{font-size:14px;color:#ffffffb3;max-width:11em}
 .team{font-size:14px;color:#ffffff99!important}
-.stage{position:sticky;top:90px;height:calc(100vh - 120px);max-height:760px;display:grid;place-items:center;align-content:center;gap:18px}
-.phone{position:relative;width:min(290px,72vw);aspect-ratio:9/18.5;border-radius:44px;background:#02030c;padding:11px;box-shadow:0 40px 100px #0009,0 0 0 1.5px #ffffff2a,0 0 120px #4f6bff55,0 0 220px #ff4fa333}
-.scr{position:absolute;inset:11px;border-radius:34px;overflow:hidden;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.kit{opacity:0;transform:scale(.92)}
-.qx{position:absolute;left:64.4%;top:92%;width:32%;height:5.5%;min-height:0;padding:0;background:none;border-radius:99px}.qx:hover{transform:none}
-.phone[data-s="1"] .wx,.phone[data-s="2"] .wx{opacity:0;transform:scale(1.06)}.phone[data-s="1"] .kit,.phone[data-s="2"] .kit{opacity:1;transform:none}
+.stage{--pw:clamp(256px,calc((100svh - 90px)/2.27),340px);position:sticky;top:min(80px,calc(100svh - var(--pw)*2.27 - 10px));align-self:start;display:grid;place-items:center;align-content:center;gap:18px}
+/* one Android phone for every project */
+:root{--pw:clamp(290px,calc((100svh - 96px)/2.27),340px)}@media(max-width:820px){:root{--pw:min(340px,88vw)}}
+.dev{position:relative;width:var(--pw);padding:calc(var(--pw)*.024);border-radius:calc(var(--pw)*.135);background:#050608;box-shadow:inset 0 0 0 1px #000,0 0 0 1.5px #2a2e38,0 0 0 4px #8d95a6,0 0 0 5px #434956,0 40px 90px #0009}
+.dev::before,.dev::after{content:"";position:absolute;right:-8px;width:4px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#5a6170,#a4acbc)}.dev::before{top:22%;height:8%}.dev::after{top:34%;height:15%}
+.view{position:relative;aspect-ratio:412/933;container-type:inline-size;overflow:hidden;overflow:clip;contain:paint;border-radius:calc(var(--pw)*.112);background:#121212;isolation:isolate;font-family:Roboto,system-ui,sans-serif}
+.sb{flex:none;height:7.28cqw;display:flex;align-items:center;justify-content:space-between;padding:.4cqw 5.6cqw 0 6.6cqw;font:500 3.4cqw/1 Roboto,sans-serif;position:relative;z-index:3}.sb span{display:flex;align-items:center;gap:1cqw}.sb svg{width:3.9cqw;height:3.9cqw;fill:currentColor;display:block}.sb .bt{transform:rotate(90deg)}
+.cam{position:absolute;z-index:6;top:1.7cqw;left:50%;width:4.4cqw;aspect-ratio:1;margin-left:-2.2cqw;border-radius:50%;background:radial-gradient(circle at 50% 50%,#23304f 0 18%,#0a0d16 30%,#000 60%);box-shadow:0 0 0 .25cqw #0b0b0d;pointer-events:none}
+.gp{position:absolute;z-index:5;bottom:1.5cqw;left:50%;width:26cqw;height:.95cqw;margin-left:-13cqw;border-radius:9px;background:currentColor;opacity:.85;pointer-events:none}
+.phone{box-shadow:inset 0 0 0 1px #000,0 0 0 1.5px #2a2e38,0 0 0 4px #8d95a6,0 0 0 5px #434956,0 40px 100px #0009,0 0 120px #4f6bff55,0 0 220px #ff4fa333}
+.scr{--u:calc(100cqw/412);position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.scr p{color:inherit;max-width:none;margin:0;line-height:1.25}.scr svg{fill:currentColor;display:block;width:calc(24*var(--u));height:calc(24*var(--u))}
+.wx{background:#4a90e2;color:#fff;text-align:center}.wx .wb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:calc(16*var(--u)) calc(20*var(--u)) 0;position:relative}
+.wx .wb>p{font-size:calc(17*var(--u))}.wx .wb>.city{display:flex;align-items:center;gap:calc(6*var(--u));font-size:calc(24*var(--u));font-weight:500;margin-bottom:calc(-14*var(--u))}.wx .wb>.rf{position:absolute;right:calc(26*var(--u));top:calc(46*var(--u))}
+.wx .wb>.chg{font-weight:500}.wx .wb>.big{width:calc(96*var(--u));height:calc(80*var(--u));margin-bottom:calc(-20*var(--u))}.wx .wb>.deg{font-size:calc(84*var(--u));font-weight:300;line-height:1;margin-bottom:calc(-14*var(--u))}.wx .wb>.sn{font-size:calc(24*var(--u));font-weight:500}
+.hr{width:100%;background:#6ba5e7;border-radius:calc(22*var(--u));padding:calc(20*var(--u)) calc(16*var(--u));text-align:left}.hr>p{font-weight:500;font-size:calc(20*var(--u))}.hr div{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:calc(18*var(--u))}.hr span{display:grid;justify-items:center;gap:calc(12*var(--u));font-size:calc(16*var(--u));font-weight:500;line-height:1.1;white-space:nowrap}.hr span svg{width:calc(38*var(--u));height:calc(32*var(--u))}
+.wn{display:grid;grid-template-columns:repeat(3,1fr);padding:calc(18*var(--u)) 0 calc(28*var(--u));font-size:calc(14.5*var(--u));font-weight:500}.wn span{display:grid;justify-items:center;gap:calc(5*var(--u))}.wn i{display:grid;place-items:center;width:calc(62*var(--u));height:calc(34*var(--u));border-radius:99px}.wn span:first-child i{background:#3275bd}
+.kit{opacity:0;transform:scale(.96);background:#fff7f3;color:#1b4a43}.kit .kb{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(13*var(--u));padding:calc(10*var(--u)) calc(20*var(--u)) calc(84*var(--u))}
+.kh{display:flex;justify-content:space-between;align-items:center}.kh b{display:block;font-size:calc(24.5*var(--u));line-height:1.2;white-space:nowrap}.kh span{font-size:calc(15*var(--u));color:#4f6b66}.kh svg{width:calc(50*var(--u));height:calc(50*var(--u))}
+.em{display:flex;align-items:center;justify-content:center;gap:calc(12*var(--u));height:calc(62*var(--u));border-radius:calc(24*var(--u));background:#a94e27;color:#fff;font-weight:700;font-size:calc(20*var(--u))}.em svg{width:calc(28*var(--u));height:calc(28*var(--u))}
+.kg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(12*var(--u))}.kg>div{background:#fbedea;border:max(1px,calc(1.3*var(--u))) solid #2c5a53;border-radius:calc(22*var(--u));padding:calc(13*var(--u)) calc(14*var(--u));display:flex;flex-direction:column;justify-content:center}
+.kg i{display:grid;place-items:center;width:calc(42*var(--u));height:calc(42*var(--u));border-radius:calc(12*var(--u));background:#f5d8cd;margin-bottom:calc(9*var(--u))}.kg b{font-size:calc(18*var(--u));line-height:1.2;white-space:nowrap}.kg p{font-size:calc(15*var(--u));color:#4f6b66;line-height:1.25;margin-top:calc(2*var(--u))}
+.qx{position:absolute;right:calc(18*var(--u));bottom:calc(24*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));min-height:0;height:calc(52*var(--u));padding:0 calc(22*var(--u));background:#c52e15;color:#fff;font:700 calc(18*var(--u)) Roboto,sans-serif;border-radius:99px;box-shadow:0 6px 16px #0004}.qx:hover{transform:none;background:#a92510}
+.phone[data-s="1"] .wx,.phone[data-s="2"] .wx{opacity:0;transform:scale(1.04)}.phone[data-s="1"] .kit,.phone[data-s="2"] .kit{opacity:1;transform:none}
 .phone[data-s="2"] .qx{animation:pulse2 1.4s infinite}@keyframes pulse2{50%{box-shadow:0 0 0 10px #c8321f00}0%,100%{box-shadow:0 0 0 0 #c8321fcc}}
 #peek{background:#fff;color:var(--navy)}.stage small{font-size:13px;color:#ffffff99;text-align:center;max-width:30ch}
-@media(max-width:820px){.sticky{grid-template-columns:minmax(0,1fr)}.stage{position:static;height:auto;order:-1}.panels>div{min-height:0;padding-block:24px;opacity:1}}
+@media(max-width:820px){.sticky{grid-template-columns:minmax(0,1fr)}.stage{--pw:min(340px,88vw);position:static;height:auto;order:-1}.panels>div{min-height:0;padding-block:24px;opacity:1}}
 </style>
 <section class="band amica" id="amica"><div class="in">
-<div class="ahead"><div><div class="kick">Featured project · Android · Fall 2026</div><h2 class="wipe">Amica</h2></div><p>A safety app hidden inside a weather app. Front-end developer on a five-person Scrum team.</p></div>
+<div class="ahead"><div><div class="kick">Featured project · Android · Team project · Fall 2026</div><h2 class="wipe">Amica</h2></div><p>A safety app hidden inside a weather app. Front-end developer on a five-person Scrum team.</p></div>
 <div class="sticky"><div class="panels" id="panels">
 <div data-s="0"><h3>The problem</h3><p>People in unsafe relationships often can’t keep a safety app on their phone. Someone might check it, take it or look over their shoulder.</p></div>
 <div data-s="1"><h3>The disguise</h3><p>Amica looks and works like an everyday weather app. Only the owner, with a private code, can reach the safety tools behind it.</p><div class="chips"><span>Emergency alerts</span><span>Silent alerts</span><span>Check-in timer</span><span>Live location</span><span>Private notes</span><span>Secure messaging</span><span>Local help directory</span><span>Admin web portal</span></div></div>
@@ -100,26 +118,25 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 <div class="nums"><p><b>27/27</b>project requirements met</p><p><b>11</b>extra features beyond the brief</p></div>
 <p class="team">Team Cookie Scrums: Kade, Jassi, Rahil, Khoan and me. CMPT 395, MacEwan University.</p></div>
 </div>
-<div class="stage"><div class="phone" id="phone" data-s="0">
-<div class="scr wx"><img src="img/a-weather.webp" width="496" height="1062" loading="lazy" alt="Amica’s cover screen: a weather app showing Edmonton at minus 3 degrees with snow and an hourly forecast."></div>
-<div class="scr kit"><img src="img/a-home.webp" width="450" height="964" loading="lazy" alt="Amica’s private home screen, with an Emergency button and tiles for the emergency inbox, notes, messages, contacts, resources, documents, location and settings."><button class="qx" id="qx" type="button" tabindex="-1" aria-label="Quick Exit, back to the weather"></button></div></div>
+<div class="stage"><div class="dev phone" id="phone" data-s="0"><div class="view"><span class="cam"></span>
+<div class="scr wx" id="wx"><div class="sb" style="color:#fff" aria-hidden="true"><b>10:17</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4h3v16h-3zM5 14h3v6H5zm6-5h3v11h-3z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class=bt><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></span></div><div class="wb"><p class="city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Edmonton</p><p>Tue, Dec 1 • 10:17:52 AM</p><svg viewBox="0 0 24 24" aria-hidden="true" class=rf><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><p class="chg">Change location</p><svg viewBox="0 0 48 40" aria-hidden="true" class="big"><path d="M14 27a9 9 0 0 1-.6-18A12 12 0 0 1 36 11.5 8 8 0 0 1 36 27z" fill="#f4f8fd"/><path d="M14 27a9 9 0 0 1-8.700-6.500C15 24 32 24 43.700 18A8 8 0 0 1 36 27z" fill="#c9d9ea"/><g fill="#dff0ff"><circle cx="14" cy="33" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="34" cy="33" r="2"/><circle cx="19" cy="38" r="1.700"/><circle cx="29" cy="38" r="1.700"/></g></svg><p class="deg">−3°</p><p class="sn">Snow</p><p>↑ −1° &nbsp; &nbsp; ↓ −5°</p><p>Feels like −7°</p><p>Wind 9 km/h</p><div class="hr"><p>Hourly Forecast</p><div><span>Now<svg viewBox="0 0 48 40" aria-hidden="true" class="s"><path d="M14 27a9 9 0 0 1-.6-18A12 12 0 0 1 36 11.5 8 8 0 0 1 36 27z" fill="#f4f8fd"/><path d="M14 27a9 9 0 0 1-8.700-6.500C15 24 32 24 43.700 18A8 8 0 0 1 36 27z" fill="#c9d9ea"/><g fill="#dff0ff"><circle cx="14" cy="33" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="34" cy="33" r="2"/><circle cx="19" cy="38" r="1.700"/><circle cx="29" cy="38" r="1.700"/></g></svg><b>−3°</b></span><span>11 AM<svg viewBox="0 0 48 40" aria-hidden="true" class="s"><path d="M14 27a9 9 0 0 1-.6-18A12 12 0 0 1 36 11.5 8 8 0 0 1 36 27z" fill="#f4f8fd"/><path d="M14 27a9 9 0 0 1-8.700-6.500C15 24 32 24 43.700 18A8 8 0 0 1 36 27z" fill="#c9d9ea"/><g fill="#dff0ff"><circle cx="14" cy="33" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="34" cy="33" r="2"/><circle cx="19" cy="38" r="1.700"/><circle cx="29" cy="38" r="1.700"/></g></svg><b>−2°</b></span><span>12 PM<svg viewBox="0 0 48 40" aria-hidden="true" class="s"><path d="M14 27a9 9 0 0 1-.6-18A12 12 0 0 1 36 11.5 8 8 0 0 1 36 27z" fill="#f4f8fd"/><path d="M14 27a9 9 0 0 1-8.700-6.500C15 24 32 24 43.700 18A8 8 0 0 1 36 27z" fill="#c9d9ea"/><g fill="#dff0ff"><circle cx="14" cy="33" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="34" cy="33" r="2"/><circle cx="19" cy="38" r="1.700"/><circle cx="29" cy="38" r="1.700"/></g></svg><b>−2°</b></span><span>1 PM<svg viewBox="0 0 48 40" aria-hidden="true" class="s"><path d="M14 27a9 9 0 0 1-.6-18A12 12 0 0 1 36 11.5 8 8 0 0 1 36 27z" fill="#f4f8fd"/><path d="M14 27a9 9 0 0 1-8.700-6.500C15 24 32 24 43.700 18A8 8 0 0 1 36 27z" fill="#c9d9ea"/><g fill="#dff0ff"><circle cx="14" cy="33" r="2"/><circle cx="24" cy="31" r="2"/><circle cx="34" cy="33" r="2"/><circle cx="19" cy="38" r="1.700"/><circle cx="29" cy="38" r="1.700"/></g></svg><b>−1°</b></span><span>2 PM<svg viewBox="0 0 48 40" aria-hidden="true"><g stroke="#ffb400" stroke-width="2.500" stroke-linecap="round"><path d="M18 2v3M5 7l2 2M31 7l-2 2M1 18h3"/></g><circle cx="18" cy="17" r="9" fill="#ffc21a"/><path d="M19 36a8 8 0 0 1-.5-16A10.500 10.500 0 0 1 38 22a7 7 0 0 1 1 14z" fill="#f4f8fd"/></svg><b>−1°</b></span></div></div></div>
+<div class="wn"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></i>Home</span><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM10 5.47l4 1.4v11.66l-4-1.4V5.47zm-5 .99 3-1.01v11.7l-3 1.16V6.46zm14 11.08-3 1.01V6.86l3-1.16v11.84z"/></svg></i>Map</span><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></i>Settings</span></div><span class="gp"></span></div>
+<div class="scr kit" id="kit"><div class="sb" style="color:#1b1b1b" aria-hidden="true"><b>4:45</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4h3v16h-3zM5 14h3v6H5zm6-5h3v11h-3z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class=bt><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></span></div><div class="kb"><div class="kh"><div><b>Good afternoon, aarchi</b><span>Monday, November 30</span></div><svg viewBox="0 0 50 50" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b67"/><stop offset=".55" stop-color="#ef7658"/><stop offset="1" stop-color="#c04f1f"/></linearGradient></defs><rect width="50" height="50" rx="13" fill="url(#lg)"/><path d="M15 37V22a10 10 0 0 1 20 0v15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="25" cy="29" r="4.200" fill="#ffe3d3"/></svg></div><div class="em"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.99 19.53 19H4.47L12 5.99M12 2 1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>Emergency</div><div class="kg"><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zM7.58 4.08 6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2a8.445 8.445 0 0 1 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43a8.495 8.495 0 0 1 3.54 6.42z"/></svg></i><b>Emergency inbox</b><p>Alerts from people who trust you</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11v2H3v-2zm0-2h11V6H3v2zm0 8h7v-2H3v2zm15.01-3.13.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41l-.71.71-2.12-2.12zm-.71.71-5.3 5.3V21h2.12l5.3-5.3-2.12-2.12z"/></svg></i><b>Notes</b><p>Notes and incidents</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></i><b>Messages</b><p>Stay connected</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5zM4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25H4.34zM9 12c1.93 0 3.5-1.57 3.5-3.5S10.93 5 9 5 5.5 6.57 5.5 8.5 7.07 12 9 12zm0-5c.83 0 1.5.67 1.5 1.5S9.83 10 9 10s-1.5-.67-1.5-1.5S8.17 7 9 7zm7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44zM15 12c1.93 0 3.5-1.57 3.5-3.5S16.93 5 15 5c-.54 0-1.04.13-1.5.35.63.89 1 1.98 1 3.15s-.37 2.26-1 3.15c.46.22.96.35 1.5.35z"/></svg></i><b>Contacts</b><p>Your trusted people</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/><path d="M17.5 10.5c.88 0 1.73.09 2.5.26V9.24c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99zM13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83zm4.5 1.84c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24z"/></svg></i><b>Resources</b><p>Find local support</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.17 6 2 2H20v10H4V6h5.17M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></i><b>Documents</b><p>Files and sharing</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></i><b>Location</b><p>Share or view</p></div><div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.488.488 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.566.566 0 0 0-.18-.03c-.17 0-.34.09-.43.25l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46a.5.5 0 0 0 .61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.06.02.12.03.18.03.17 0 .34-.09.43-.25l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zm-1.98-1.71c.04.31.05.52.05.73 0 .21-.02.43-.05.73l-.14 1.13.89.7 1.08.84-.7 1.21-1.27-.51-1.04-.42-.9.68c-.43.32-.84.56-1.25.73l-1.06.43-.16 1.13-.2 1.35h-1.4l-.19-1.35-.16-1.13-1.06-.43c-.43-.18-.83-.41-1.23-.71l-.91-.7-1.06.43-1.27.51-.7-1.21 1.08-.84.89-.7-.14-1.13c-.03-.31-.05-.54-.05-.74s.02-.43.05-.73l.14-1.13-.89-.7-1.08-.84.7-1.21 1.27.51 1.04.42.9-.68c.43-.32.84-.56 1.25-.73l1.06-.43.16-1.13.2-1.35h1.39l.19 1.35.16 1.13 1.06.43c.43.18.83.41 1.23.71l.91.7 1.06-.43 1.27-.51.7 1.21-1.07.85-.89.7.14 1.13zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></i><b>Settings</b><p>Manage settings</p></div></div></div><button class="qx" id="qx" type="button" aria-label="Quick Exit, back to the weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.09 15.59 11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>Quick Exit</button><span class="gp" style="color:#444"></span></div></div></div>
 <button id="peek" type="button">Peek behind the weather</button>
-<small>Real screens from the app. They don’t show how Amica is unlocked. Try Quick Exit.</small></div>
+<small>Redrawn from our app’s real screens. They don’t show how Amica is unlocked. Try Quick Exit.</small></div>
 </div></div></section>
 
 <style>
 .pro{display:grid;justify-items:center;gap:16px;width:100%}
-.dev{position:relative;width:min(312px,80vw);border-radius:46px;background:#02030c;padding:11px;box-shadow:0 40px 90px #0a0f2e66,0 0 0 1.5px #ffffff2a}
-.view{position:relative;overflow:hidden;overflow:clip;contain:paint;border-radius:35px;background:#121212;isolation:isolate}
 .ps{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateX(26%);transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s,visibility 0s .38s}
 .ps.past{transform:translateX(-26%)}.ps.now{visibility:visible;opacity:1;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .28s;z-index:2}
 .sc{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sc::-webkit-scrollbar{display:none}.sc:focus-visible{outline-offset:-4px}
 .im{position:relative}.im img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}.ft{flex:none;z-index:2}
-.ft.up{margin-top:-14px;border-radius:14px 14px 0 0;overflow:hidden}
+.rw{position:absolute;left:0;width:100%;overflow:auto hidden;scrollbar-width:none;background:#111;cursor:grab}.rw::-webkit-scrollbar{display:none}.im .rw img{width:123.13%;max-width:none}
 .pro .hs{position:absolute;min-height:0;padding:0;background:none;border-radius:12px;-webkit-tap-highlight-color:transparent}.pro .hs:hover{transform:none;background:#ffffff1f}.pro .hs.rd{border-radius:99px}
 .pro .hs::after{content:"";position:absolute;inset:-7px}
 .pro .hs.go{box-shadow:0 0 0 2.5px var(--ring,#ff4fa3);animation:ring 1.5s infinite}@keyframes ring{0%{box-shadow:0 0 0 2.5px var(--ring,#ff4fa3),0 0 0 2.5px color-mix(in srgb,var(--ring,#ff4fa3) 60%,transparent)}70%,100%{box-shadow:0 0 0 2.5px var(--ring,#ff4fa3),0 0 0 15px transparent}}
-.more{position:absolute;right:10px;top:55%;z-index:3;padding:8px 14px;border-radius:99px;background:#fff;color:#0a0f2e;font:600 13px Inter,sans-serif;pointer-events:none;transition:opacity .3s;box-shadow:0 8px 24px #0006}.more[hidden]{display:block;opacity:0}
+.more{font:600 15px Inter,sans-serif;color:#fff;margin-bottom:-4px;transition:opacity .3s}.more.off{opacity:0}
 .ctl{display:flex;gap:10px}.ctl button{min-height:44px;padding:0 20px;font-size:15px;background:#fff;color:var(--navy)}.ctl button:disabled{opacity:.45;cursor:default;transform:none}
 .tour{list-style:none;counter-reset:t;margin:26px 0 0;padding:0;display:grid;gap:8px;max-width:520px}
 .tour li{counter-increment:t;display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:16px;border:1px solid #ffffff40;background:#ffffff14;font-weight:500;line-height:1.35;transition:background .3s,color .3s}
@@ -141,7 +158,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 .detail h3{color:var(--blush)}.detail p{color:#ffffffcc!important}.detail q{display:block;font:700 clamp(20px,2.2vw,26px)/1.25 Archivo,sans-serif;font-stretch:110%}.detail .who{font-size:14px;color:#ffffff99!important;margin-top:10px}
 .detail.swap{animation:sw .45s ease}@keyframes sw{from{opacity:0;transform:translateY(12px)}}
 .redo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px clamp(30px,6vw,96px);align-items:center;margin-top:clamp(60px,8vw,120px)}
-.redo h3{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.02}.redo .ctl button{background:var(--navy);color:#fff}
+.redo h3{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.02}.redo .dev{box-shadow:inset 0 0 0 1px #000,0 0 0 1.5px #2a2e38,0 0 0 4px #8d95a6,0 0 0 5px #434956,0 30px 70px #0a0f2e40}.redo .ctl button{background:var(--navy);color:#fff}
 .fix{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px}.fix li{background:#fff;border:1.5px solid #0a0f2e14;border-radius:18px;padding:16px 18px}
 .fix s{display:block;text-decoration:none;font-size:14px;font-weight:600;color:#b8175f}.fix b{display:block;font-weight:600;margin-top:2px}
 @media(max-width:820px){.redo{grid-template-columns:minmax(0,1fr)}.redo .pro{order:2}}
@@ -149,14 +166,14 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 @media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps button{min-height:80px}}
 </style>
 <section class="band book" id="booking"><div class="in">
-<div class="kick">Usability research · Survey · July 2026</div>
+<div class="kick">Usability research and UI/UX design · Team project · July 2026</div>
 <h2 class="wipe">Why booking a study room felt hard</h2>
-<p style="margin-top:22px" class="rise">I wrote a nine-question survey asking students to walk through MacEwan’s room booking system and say where they got stuck. Three students gave full answers. Tap each step of the journey to see what they told me.</p>
+<p style="margin-top:22px" class="rise">Our team wrote a nine-question survey asking students to walk through MacEwan’s room booking system and say where they got stuck. Three students gave full answers. Tap each step of the journey to see what they told us.</p>
 <ol class="steps" id="steps"></ol>
 <div class="key"><span><i style="background:var(--pink)"></i>Friction reported</span><span><i style="background:var(--blue)"></i>Worked well</span><span><i style="background:#fff;border:1.5px solid #0a0f2e33"></i>No issues raised</span></div>
 <div class="detail" id="detail" aria-live="polite"></div>
 <div class="redo"><div class="pro" data-pro="booking"></div>
-<div><h3>Then, a simpler way to book</h3><p style="margin-top:18px">A Figma prototype of the booking app for DESN 344. Book a room on the phone: the pink ring shows where to tap.</p>
+<div><h3>Then, a simpler way to book</h3><p style="margin-top:18px">Our team’s Figma prototype of the booking app for DESN 344. Book a room on the phone: the pink ring shows where to tap.</p>
 <ul class="fix"><li><s>No clear way in</s><b>New Booking is the first button on the home screen.</b></li><li><s>A Continue button for every choice</s><b>Room type, building, date, time and group size share one page.</b></li><li><s>No picture of the room</s><b>A photo and the details appear before you confirm, with an Edit option.</b></li><li><s>Past and upcoming bookings were hard to manage</s><b>Both get their own button on the home screen.</b></li></ul></div></div>
 </div></section>
 
@@ -175,7 +192,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;opacity
 <div><div class="kick">UI/UX design · Team project · Summer 2026</div><h2 class="wipe">Music Memory</h2>
 <p style="margin-top:22px" class="rise">Some songs belong to a place: a bus route, a riverside trail, a kitchen at home. Our team asked how a music app could help listeners keep those moments and come back to them.</p>
 <p class="rise">We framed the problem with “How might we” questions, mapped user flows and built an interactive Figma prototype. These are our real screens. Pick up the phone and try it.</p>
-<ol class="tour" data-tour="music"><li>Tap Your Library</li><li>Open Memories</li><li>Scroll your cities, then open Tokyo</li><li>Play Whisper My Name</li><li>Scroll down and open the map</li><li>Tap the map to zoom out</li></ol>
+<ol class="tour" data-tour="music"><li>Tap Your Library</li><li>Open Memories</li><li>Find your cities, then open Tokyo</li><li>Play Whisper My Name</li><li>Scroll down and open the map</li><li>Tap the map to zoom out</li></ol>
 <small>Student concept for DESN 344, not affiliated with Spotify. Logos, album art and artist photos belong to their owners.</small></div>
 <div class="pro" data-pro="music"></div>
 </div></section>
@@ -232,7 +249,7 @@ const t=words.map(w=>`<span>${w}</span>`).join('');$('track').innerHTML=t+t;
 const hero=$('top');if(!still&&matchMedia('(pointer:fine)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--x',e.clientX-r.left+'px');hero.style.setProperty('--y',e.clientY-r.top+'px')});
 
 const ph=$('phone'),peek=$('peek'),qx=$('qx'),panels=[...document.querySelectorAll('#panels>div')];
-const setS=s=>{ph.dataset.s=s;const open=s>0;qx.tabIndex=open?0:-1;peek.textContent=open?'Back to the weather':'Peek behind the weather';panels.forEach(p=>p.classList.toggle('on',+p.dataset.s===s))};
+const setS=s=>{ph.dataset.s=s;const open=s>0;$('wx').inert=open;$('kit').inert=!open;peek.textContent=open?'Back to the weather':'Peek behind the weather';panels.forEach(p=>p.classList.toggle('on',+p.dataset.s===s))};
 const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});
 panels.forEach(p=>pio.observe(p));setS(0);
 peek.addEventListener('click',()=>setS(+ph.dataset.s>0?0:1));qx.addEventListener('click',()=>{setS(0);peek.focus()});
@@ -249,54 +266,100 @@ const S=[
 const st=$('steps'),dt=$('detail');
 st.innerHTML=S.map((s,i)=>`<li class="${s.k}"><button type="button" aria-pressed="false" data-i="${i}"><i>${i+1}</i>${s.t}</button></li>`).join('');
 const show=i=>{const s=S[i];st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
-dt.innerHTML=`<div><h3>Step ${i+1}: ${s.h}</h3><p style="margin-top:12px">${s.d}</p></div><div><q>${s.q}</q><p class="who">${s.w}, from my survey (lightly edited)</p></div>`;dt.classList.remove('swap');void dt.offsetWidth;dt.classList.add('swap')};
+dt.innerHTML=`<div><h3>Step ${i+1}: ${s.h}</h3><p style="margin-top:12px">${s.d}</p></div><div><q>${s.q}</q><p class="who">${s.w}, from our team’s survey (lightly edited)</p></div>`;dt.classList.remove('swap');void dt.offsetWidth;dt.classList.add('swap')};
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(1);
 
-const HOME={x:25,y:79,w:105,h:58},LIB={x:270,y:79,w:120,h:58},pf=n=>({src:n+'-foot',h:180,up:1,spots:[{...HOME,to:'home',l:'Home'},{...LIB,to:'library',l:'Your Library'},{x:0,y:4,w:450,h:62,to:'pinned',l:'Now playing: Whisper My Name'}]}),bk={x:12,y:58,w:62,h:62,to:'<',l:'Back',r:1};
-const PRO={
-music:{w:534,vh:985,start:'home',s:{
-home:{src:'m-home',h:1048,alt:'Home screen of the music app with mixes and albums',step:0,foot:{src:'m-home-foot',h:109,spots:[{x:25,y:8,w:105,h:60,to:'home',l:'Home'},{x:270,y:8,w:120,h:60,to:'library',l:'Your Library',go:1}]},spots:[{x:272,y:204,w:233,h:70,to:'album',l:'Open the album ICEMAN'}]},
-library:{src:'m-library',h:977,alt:'Your Library, with Memories pinned under Liked Songs',step:1,foot:pf('m-library'),spots:[{x:14,y:402,w:500,h:94,to:'memories',l:'Open Memories',go:1}]},
-memories:{src:'m-memories',h:977,alt:'Memories: playlists for Tokyo, Osaka, Okinawa, Victoria, Vancouver, Madrid, London and Lisbon',step:2,more:1,foot:pf('m-memories'),spots:[{x:14,y:162,w:440,h:94,to:'tokyo',l:'Open Tokyo Memories',go:1}]},
-tokyo:{src:'m-tokyo',h:980,alt:'Tokyo Memories playlist',step:3,more:1,foot:{...pf('m-tokyo'),h:177},spots:[bk,{x:424,y:674,w:82,h:82,to:'pinned',l:'Play Tokyo Memories',r:1},{x:18,y:768,w:436,h:74,to:'pinned',l:'Play Whisper My Name',go:1},{x:464,y:776,w:58,h:58,to:'menu',l:'Song options',r:1}]},
-album:{src:'m-album',h:977,alt:'Album view with Whisper My Name playing',foot:pf('m-album'),more:1,spots:[bk,{x:10,y:798,w:440,h:62,to:'song',l:'Open Whisper My Name',go:1}]},
-song:{src:'m-song',h:1780,alt:'Song playing, not saved to a memory yet',say:'Tap the pin icon to save this song to the place you are in.',spots:[bk,{x:452,y:56,w:60,h:52,to:'menu',l:'Song options',r:1},{x:360,y:770,w:80,h:60,to:'=pinned',l:'Save this song to a memory',go:1},{x:388,y:1000,w:52,h:48,to:'share',l:'Share',r:1}]},
-pinned:{src:'m-pinned',h:2202,alt:'Song saved to a memory. First played in Shibuya, Tokyo, Japan on May 15, 2026',step:4,more:1,spots:[bk,{x:452,y:56,w:60,h:52,to:'menu',l:'Song options',r:1},{x:360,y:773,w:80,h:60,to:'=song',l:'Remove this song from the memory'},{x:388,y:1002,w:52,h:48,to:'share',l:'Share',r:1},{x:24,y:1078,w:486,h:352,to:'mapin',l:'View this memory on the map',go:1}]},
-menu:{src:'m-menu',h:1462,alt:'Song options, including Remove from the memory',more:1,spots:[{x:30,y:796,w:340,h:54,to:'song',l:'Remove from the memory'},{x:30,y:868,w:200,h:54,to:'share',l:'Share'},{x:170,y:1322,w:200,h:62,to:'<',l:'Close',go:1}]},
-mapin:{src:'m-mapin',h:977,alt:'Map of Shibuya with the song pinned near Shibuya Crossing',step:5,foot:pf('m-mapin'),spots:[{x:0,y:0,w:534,h:977,to:'map',l:'Zoom out',flat:1},{x:176,y:380,w:180,h:184,to:'map',l:'Zoom out to see the city',go:1},bk]},
-map:{src:'m-map',h:977,alt:'Map of the Tokyo region with the Tokyo Memories playlist pinned',step:5,foot:pf('m-map'),spots:[{x:0,y:0,w:534,h:977,to:'mapout',l:'Zoom out',flat:1},{x:260,y:694,w:112,h:118,to:'mapout',l:'Zoom out to see Japan',go:1},bk]},
-mapout:{src:'m-mapout',h:977,alt:'Map of Japan with memories pinned in Tokyo and Osaka',step:6,foot:pf('m-mapout'),spots:[{x:404,y:432,w:120,h:128,to:'tokyo',l:'Open Tokyo Memories',go:1},bk]},
-share:{src:'m-share',h:1157,alt:'Share screen for the song',spots:[{x:26,y:84,w:62,h:56,to:'<',l:'Close',r:1,go:1}]}}},
-booking:{w:334,vh:744,start:'home',dir:'b-',s:{
-home:{h:744,alt:'Room booking home with New Booking, Upcoming Reservations and Past Bookings',spots:[{x:56,y:272,w:222,h:54,to:'form',l:'New Booking',r:1,go:1}]},
-form:{h:744,alt:'Book a room: room type, building, date, start and end time, and number of occupants on one page',spots:[{x:52,y:584,w:66,h:44,to:'<',l:'Back'},{x:205,y:584,w:77,h:44,to:'rooms',l:'Continue',go:1}]},
-rooms:{h:744,alt:'Room availability: a list of six rooms with details',spots:[{x:54,y:294,w:230,h:48,to:'confirm',l:'See details for room 11-262',go:1}]},
-confirm:{h:744,alt:'Confirm booking with the room’s details and a photo',spots:[{x:258,y:218,w:52,h:32,to:'form',l:'Edit the booking'},{x:99,y:566,w:134,h:40,to:'done',l:'Confirm',r:1,go:1}]},
-done:{h:744,alt:'Thank you message: you will be given access to your room at the designated time',spots:[{x:232,y:398,w:54,h:36,to:'home',l:'OK, back to home',go:1}]}}},
-laundry:{w:340,vh:739,start:'home',dir:'c-',s:{
-home:{h:739,alt:'Laundry app home with a balance of $28.00',step:0,spots:[{x:28,y:317,w:138,h:138,to:'enter',l:'Enter a machine number',go:1}]},
-enter:{h:739,alt:'Enter machine number pop-up, empty',step:1,spots:[{x:131,y:340,w:78,h:45,to:'=typed',l:'Type the machine number',go:1},{x:172,y:411,w:129,h:24,to:'<',l:'Cancel'}]},
-typed:{h:739,alt:'Machine number 13W typed in',step:1,spots:[{x:38,y:411,w:129,h:24,to:'washer',l:'Confirm machine 13W',go:1},{x:172,y:411,w:129,h:24,to:'home',l:'Cancel'}]},
-washer:{h:739,alt:'Washer 13 is available, with Reserve and Use buttons',step:2,spots:[{x:70,y:479,w:199,h:28,to:'pay',l:'Use this washer',go:1},{x:26,y:686,w:46,h:42,to:'home',l:'Home'}]},
-pay:{h:739,alt:'Payment required: $3.00. Balance after payment: $25.00',step:3,spots:[{x:42,y:424,w:129,h:23,to:'paid',l:'Confirm payment',go:1},{x:176,y:424,w:129,h:23,to:'washer',l:'Cancel'}]},
-paid:{h:739,alt:'Payment successful. Estimated time: 25 minutes',step:3,spots:[{x:28,y:296,w:286,h:146,to:'running',l:'Continue to Home',go:1}]},
-running:{h:739,alt:'Home with a balance of $25.00 and one wash running, 25 minutes left',step:5,spots:[]}}}};
+const PRO={music:{w:735,t:"1:20",start:"home",s:{home:{src:"m-home",h:1723,bg:"#111111",alt:"Home screen of the music app with mixes and albums",spots:[{x:374,y:215,w:321,h:96,to:"album",l:"Open the album ICEMAN"}],
+step:0,rows:[{src:"m-row1",y:539,h:334},
+{src:"m-row2",y:972,h:333},
+{src:"m-row3",y:1395,h:328}],
+foot:{src:"m-home-foot",spots:[{x:50,y:16,w:118,h:86,to:"home",l:"Home"},
+{x:388,y:16,w:128,h:86,to:"library",l:"Your Library",go:1}],
+h:138},fg:"#fff",gc:"#fff"},library:{src:"m-library",h:1318,bg:"#121212",alt:"Your Library, with Memories pinned under Liked Songs",spots:[{x:20,y:484,w:694,h:134,to:"memories",l:"Open Memories",go:1}],
+step:1,foot:{src:"m-library-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},memories:{src:"m-memories",h:1318,bg:"#121212",alt:"Memories: playlists for Tokyo, Osaka, Okinawa, Victoria, Vancouver, Madrid, London and Lisbon",spots:[{x:22,y:154,w:600,h:134,to:"tokyo",l:"Open Tokyo Memories",go:1}],
+step:2,foot:{src:"m-memories-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},tokyo:{src:"m-tokyo",h:1561,bg:"#7b6750",alt:"Tokyo Memories playlist",spots:[{x:14,y:8,w:64,h:66,to:"<",l:"Back",r:1},
+{x:588,y:860,w:100,h:100,to:"pinned",l:"Play Tokyo Memories",r:1},
+{x:26,y:990,w:600,h:96,to:"pinned",l:"Play Whisper My Name",go:1},
+{x:642,y:1006,w:70,h:70,to:"menu",l:"Song options",r:1}],
+step:3,more:1,foot:{src:"m-tokyo-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},album:{src:"m-album",h:1350,bg:"#2f2025",alt:"Album ICEMAN with Whisper My Name playing",spots:[{x:14,y:8,w:64,h:66,to:"<",l:"Back",r:1},
+{x:18,y:1028,w:610,h:96,to:"song",l:"Open Whisper My Name",go:1}],
+foot:{src:"m-album-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},song:{src:"m-song",h:2412,bg:"#312026",alt:"Song playing, not saved to a memory yet",spots:[{x:28,y:4,w:66,h:56,to:"<",l:"Close the song",r:1},
+{x:622,y:0,w:78,h:60,to:"menu",l:"Song options",r:1},
+{x:502,y:982,w:88,h:68,to:"=pinned",l:"Save this song to a memory",go:1},
+{x:530,y:1288,w:72,h:72,to:"share",l:"Share",r:1}],
+say:"Tap the pin icon to save this song to the place you are in.",fg:"#fff",gc:"#fff"},pinned:{src:"m-pinned",h:2952,bg:"#312126",alt:"Song saved to a memory. First played in Shibuya, Tokyo, Japan on May 15, 2026",spots:[{x:28,y:4,w:66,h:56,to:"<",l:"Close the song",r:1},
+{x:622,y:0,w:78,h:60,to:"menu",l:"Song options",r:1},
+{x:502,y:986,w:88,h:68,to:"=song",l:"Remove this song from the memory"},
+{x:530,y:1304,w:72,h:72,to:"share",l:"Share",r:1},
+{x:34,y:1398,w:663,h:483,to:"mapin",l:"View this memory on the map",go:1}],
+step:4,more:1,fg:"#fff",gc:"#fff"},menu:{src:"m-menu",h:1888,bg:"#2f1f25",alt:"Song options, including Remove from the memory",spots:[{x:44,y:1034,w:430,h:68,to:"song",l:"Remove from the memory"},
+{x:44,y:1132,w:300,h:68,to:"share",l:"Share"},
+{x:284,y:1758,w:156,h:74,to:"<",l:"Close",go:1}],
+more:1,fg:"#fff",gc:"#fff"},mapin:{src:"m-mapin",h:1382,bg:"#4b6283",alt:"Map of Shibuya with the song pinned near Shibuya Crossing",spots:[{x:0,y:0,w:735,h:1382,to:"map",l:"Zoom out",flat:1},
+{x:246,y:548,w:244,h:276,to:"map",l:"Zoom out to see the city",go:1},
+{x:4,y:78,w:64,h:64,to:"<",l:"Back",r:1}],
+step:5,foot:{src:"m-mapin-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},map:{src:"m-map",h:1382,bg:"#126467",alt:"Map of the Tokyo region with the Tokyo Memories playlist pinned",spots:[{x:0,y:0,w:735,h:1382,to:"mapout",l:"Zoom out",flat:1},
+{x:368,y:990,w:138,h:138,to:"mapout",l:"Zoom out to see Japan",go:1},
+{x:4,y:78,w:64,h:64,to:"<",l:"Back",r:1}],
+step:5,foot:{src:"m-map-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},mapout:{src:"m-mapout",h:1382,bg:"#26377e",alt:"Map of Japan with memories pinned in Tokyo and Osaka",spots:[{x:575,y:620,w:139,h:138,to:"tokyo",l:"Open Tokyo Memories",go:1},
+{x:4,y:78,w:64,h:64,to:"<",l:"Back",r:1}],
+step:6,foot:{src:"m-mapout-foot",spots:[{x:50,y:108,w:118,h:82,to:"home",l:"Home"},
+{x:388,y:108,w:128,h:82,to:"library",l:"Your Library"}],
+h:228},fg:"#fff",gc:"#fff"},share:{src:"m-share",h:1611,bg:"#1f181a",alt:"Share screen for the song",spots:[{x:42,y:52,w:68,h:68,to:"<",l:"Close",r:1,go:1}],
+fg:"#fff",gc:"#fff"}}},booking:{w:824,t:"9:30",start:"home",s:{home:{src:"b-home",h:1806,bg:"#8b2332",alt:"Room booking home with New Booking, Upcoming Reservations and Past Bookings",spots:[{x:141,y:644,w:541,h:130,to:"form",l:"New Booking",r:1,go:1},
+{x:141,y:835,w:541,h:120,to:"reserved",l:"Upcoming Reservations",r:1}],
+fg:"#fff",gc:"#fff"},form:{src:"b-form",h:1806,bg:"#8b2332",alt:"Book a room: room type, building, date, start and end time, and number of occupants on one page",spots:[{x:130,y:1412,w:153,h:98,to:"<",l:"Back"},
+{x:507,y:1412,w:183,h:98,to:"rooms",l:"Continue",go:1}],
+fg:"#fff",gc:"#fff"},rooms:{src:"b-rooms",h:1806,bg:"#8b2332",alt:"Room availability: a list of six rooms, each with details",spots:[{x:133,y:700,w:560,h:112,to:"details",l:"See details for room 11-262",go:1}],
+fg:"#fff",gc:"#fff"},details:{src:"b-details",h:1806,bg:"#8b2332",alt:"Room 11-262 with a photo and its features: projector, electric outlets, bins and 12 swivel chairs",spots:[{x:640,y:574,w:66,h:66,to:"<",l:"Close the details",r:1},
+{x:150,y:661,w:508,h:342,to:"confirm",l:"Choose room 11-262",go:1}],
+fg:"#fff",gc:"#fff"},confirm:{src:"b-confirm",h:1806,bg:"#8b2332",alt:"Confirm booking with the room’s details and a photo",spots:[{x:640,y:518,w:92,h:60,to:"form",l:"Edit the booking"},
+{x:247,y:1368,w:324,h:98,to:"done",l:"Confirm",r:1,go:1}],
+fg:"#fff",gc:"#fff"},done:{src:"b-done",h:1806,bg:"#8b2332",alt:"Thank you message: you will be given access to your room at the designated time",spots:[{x:588,y:962,w:76,h:70,to:"home",l:"OK, back to home",go:1}],
+fg:"#fff",gc:"#fff"},reserved:{src:"b-reserved",h:1806,bg:"#8b2332",alt:"Upcoming reservation for room 262, 1:00 to 3:30 pm, with a countdown",spots:[{x:640,y:518,w:92,h:60,to:"form",l:"Edit the booking"},
+{x:247,y:1415,w:324,h:94,to:"<",l:"Back",r:1,go:1}],
+fg:"#fff",gc:"#fff"}}},laundry:{w:824,t:"9:30",start:"home",s:{home:{src:"c-home",h:1805,bg:"#eff6e1",alt:"Laundry app home with a balance of $28.00",spots:[{x:72,y:707,w:324,h:324,to:"enter",l:"Enter a machine number",go:1}],
+step:0,fg:"#1b1b1b",gc:"#333"},enter:{src:"c-enter",h:1805,bg:"#a5aa9b",alt:"Enter machine number pop-up, empty",spots:[{x:317,y:763,w:184,h:103,to:"=typed",l:"Type the machine number",go:1},
+{x:416,y:936,w:309,h:46,to:"<",l:"Cancel"}],
+step:1,fg:"#1b1b1b",gc:"#333"},typed:{src:"c-typed",h:1805,bg:"#a5aa9b",alt:"Machine number 13W typed in",spots:[{x:94,y:936,w:309,h:46,to:"washer",l:"Confirm machine 13W",go:1},
+{x:416,y:936,w:309,h:46,to:"home",l:"Cancel"}],
+step:1,fg:"#1b1b1b",gc:"#333"},washer:{src:"c-washer",h:1805,bg:"#eff6e1",alt:"Washer 13 is available, with Reserve and Use buttons",spots:[{x:174,y:1099,w:472,h:60,to:"pay",l:"Use this washer",go:1},
+{x:70,y:1680,w:94,h:90,to:"home",l:"Home"}],
+step:2,fg:"#1b1b1b",gc:"#333"},pay:{src:"c-pay",h:1805,bg:"#a5aa9b",alt:"Payment required: $3.00. Balance after payment: $25.00",spots:[{x:105,y:966,w:306,h:46,to:"paid",l:"Confirm payment",go:1},
+{x:427,y:966,w:306,h:46,to:"washer",l:"Cancel"}],
+step:3,fg:"#1b1b1b",gc:"#333"},paid:{src:"c-paid",h:1805,bg:"#a5aa9b",alt:"Payment successful. Estimated time: 25 minutes",spots:[{x:71,y:657,w:685,h:347,to:"running",l:"Continue to Home",go:1}],
+step:3,fg:"#1b1b1b",gc:"#333"},running:{src:"c-running",h:1805,bg:"#eff6e1",alt:"Home with a balance of $25.00 and one wash running, 25 minutes left",spots:[],step:5,fg:"#1b1b1b",gc:"#333"}}}};
+const bar=(t,s)=>`<div class="sb" style="background:${s.bg};color:${s.fg}" aria-hidden="true"><b>${t}</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4h3v16h-3zM5 14h3v6H5zm6-5h3v11h-3z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class=bt><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg></span></div>`;
 document.querySelectorAll('[data-pro]').forEach(box=>{
 const k=box.dataset.pro,c=PRO[k],tour=document.querySelector(`[data-tour="${k}"]`),pc=(v,t)=>(v/t*100).toFixed(3)+'%';
 const spots=(l,h)=>(l||[]).map(o=>`<button type="button" class="hs${o.go?' go':''}${o.r?' rd':''}" data-to="${o.to}" aria-label="${o.l}"${o.flat?' tabindex="-1" aria-hidden="true"':''} style="left:${pc(o.x,c.w)};top:${pc(o.y,h)};width:${pc(o.w,c.w)};height:${pc(o.h,h)}"></button>`).join('');
-const im=(src,h,alt,l)=>`<img src="img/${src}.webp" width="${c.w}" height="${h}" loading="lazy" decoding="async" draggable="false" alt="${alt}">${spots(l,h)}`;
-box.innerHTML=`<div class="dev"><div class="view" style="aspect-ratio:${c.w}/${c.vh}">${Object.entries(c.s).map(([n,s])=>`<div class="ps" data-n="${n}"><div class="sc"><div class="im">${im(s.src||c.dir+n,s.h,s.alt,s.spots)}</div></div>${s.foot?`<div class="im ft${s.foot.up?' up':''}">${im(s.foot.src,s.foot.h,'',s.foot.spots)}</div>`:''}</div>`).join('')}<span class="more" hidden aria-hidden="true">Scroll ↓</span></div></div><div class="ctl"><button type="button" class="bk">Back</button><button type="button" class="rs">Start again</button></div><p class="say" aria-live="polite"></p>`;
-const el=n=>box.querySelector(`[data-n="${n}"]`),more=box.querySelector('.more'),b1=box.querySelector('.bk'),say=box.querySelector('.say');let hist=[c.start],best=0,used=false;
+const im=(src,h,alt,l)=>`<img src="img/${src}.webp?v=2" width="${c.w}" height="${h}" loading="lazy" decoding="async" draggable="false" alt="${alt}">${spots(l,h)}`;
+const row=(s)=>(s.rows||[]).map(r=>`<div class="rw" style="top:${pc(r.y,s.h)};height:${pc(r.h,s.h)}"><img src="img/${r.src}.webp?v=2" width="905" height="${r.h}" loading="lazy" decoding="async" draggable="false" alt=""></div>`).join('');
+box.innerHTML=`<div class="dev"><div class="view"><span class="cam"></span>${Object.entries(c.s).map(([n,s])=>`<div class="ps" data-n="${n}">${bar(c.t,s)}<div class="sc"><div class="im">${im(s.src,s.h,s.alt,s.spots)}${row(s)}</div></div>${s.foot?`<div class="im ft">${im(s.foot.src,s.foot.h,'',s.foot.spots)}</div>`:''}<span class="gp" style="color:${s.gc}"></span></div>`).join('')}</div></div>${Object.values(c.s).some(s=>s.more)?'<span class="more" aria-hidden="true">Scroll inside the phone ↓</span>':''}<div class="ctl"><button type="button" class="bk">Back</button><button type="button" class="rs">Start again</button></div><p class="say" aria-live="polite"></p>`;
+const el=n=>box.querySelector(`[data-n="${n}"]`),more=box.querySelector('.more')||document.createElement('i'),b1=box.querySelector('.bk'),say=box.querySelector('.say');let hist=[c.start],best=0,used=false;
 const show=(n,back)=>{const s=c.s[n],e=el(n),old=box.querySelector('.ps.now');if(old&&old!==e){old.classList.remove('now');old.classList.toggle('past',!back);e.classList.toggle('past',!!back);void e.offsetWidth}
 if(!back)e.querySelector('.sc').scrollTop=0;e.classList.remove('past');e.classList.add('now');box.querySelectorAll('.ps').forEach(x=>x.inert=x!==e);
-b1.disabled=hist.length<2;more.hidden=!s.more;if(used)say.textContent=s.alt+(s.say?'. '+s.say:'');
+b1.disabled=hist.length<2;more.classList.toggle('off',!s.more);if(used)say.textContent=s.alt+(s.say?'. '+s.say:'');
 if(s.step!=null&&tour){best=Math.max(best,s.step);[...tour.children].forEach((li,i)=>{li.classList.toggle('on',i===s.step);li.classList.toggle('did',i<best&&i!==s.step)})}};
 const go=t=>{used=true;if(t==='<'){if(hist.length>1)hist.pop();return show(hist[hist.length-1],true)}
 if(t[0]==='='){t=t.slice(1);const y=box.querySelector('.ps.now .sc').scrollTop;hist[hist.length-1]=t;show(t);el(t).querySelector('.sc').scrollTop=y;return}
 if(t===hist[hist.length-1])return;hist.push(t);show(t)};
 box.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){const kb=e.detail===0;go(h.dataset.to);if(kb)box.querySelector('.ps.now .hs.go,.ps.now .hs:not([tabindex="-1"])')?.focus({preventScroll:true})}
 else if(e.target.closest('.bk'))go('<');else if(e.target.closest('.rs')){used=true;hist=[c.start];best=0;show(c.start,true);el(c.start).querySelector('.sc').scrollTop=0}});
-box.querySelectorAll('.sc').forEach(x=>x.addEventListener('scroll',()=>{if(x.scrollTop>24)more.hidden=true},{passive:true}));show(c.start)});
+box.querySelectorAll('.rw').forEach(r=>{let x0=null,l;r.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){x0=e.clientX;l=r.scrollLeft;r.setPointerCapture(e.pointerId)}});r.addEventListener('pointermove',e=>{if(x0!=null)r.scrollLeft=l+x0-e.clientX});for(const k of['pointerup','pointercancel'])r.addEventListener(k,()=>x0=null)});
+box.querySelectorAll('.sc').forEach(x=>x.addEventListener('scroll',()=>{if(x.scrollTop>24)more.classList.add('off')},{passive:true}));show(c.start)});
 
 const cp=$('copy');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aarchimistry17@gmail.com');cp.textContent='Copied!'}catch{cp.textContent='Select the address to copy'}setTimeout(()=>cp.textContent='Copy email',2500)});
 }
